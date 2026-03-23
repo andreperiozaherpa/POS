@@ -65,19 +65,27 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="animated-gradient min-h-screen flex items-center justify-center p-4">
-      <div className="glass-light rounded-2xl p-8 w-full max-w-md shadow-2xl shadow-black/30">
+    <div className="animated-gradient min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+      {/* Floating orbs */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-purple-500/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
+        <div className="absolute top-1/2 right-1/3 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }} />
+      </div>
+      
+      {/* Login Card */}
+      <div className="glass-light rounded-3xl p-8 w-full max-w-md shadow-2xl shadow-black/40 relative z-10 animate-fade-in">
         {/* Logo */}
         <div className="flex flex-col items-center mb-8">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mb-4 shadow-lg shadow-primary/30">
-            <ShoppingCart size={32} className="text-white" />
+          <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary via-secondary to-purple-600 flex items-center justify-center mb-4 shadow-xl shadow-primary/30">
+            <ShoppingCart size={36} className="text-white" />
           </div>
-          <h1 className="text-2xl font-bold text-white">OmniPOS</h1>
+          <h1 className="text-3xl font-bold text-white bg-gradient-to-r from-white via-white/90 to-white/70 bg-clip-text">OmniPOS</h1>
           <p className="text-sm text-white/50 mt-1">Multi-Tenant ERP-MRP System</p>
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5">
           <GlassInput
             label="Email"
             type="email"

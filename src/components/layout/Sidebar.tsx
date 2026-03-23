@@ -75,6 +75,7 @@ export function Sidebar() {
   const userType = useAuthStore((s) => s.userType);
   const [expanded, setExpanded] = useState<string[]>([]);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
 
   // Filter nav items based on permissions and features
   const navItems = useMemo(() => {
@@ -117,9 +118,11 @@ export function Sidebar() {
     item.children?.some((c) => pathname === c.href || pathname.startsWith(c.href + '/'));
 
   const renderNav = () => (
-    <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+    <nav className={cn(
+      "flex-1 overflow-y-auto py-4 space-y-1",
+      collapsed ? "px-2" : "px-3"
+    )}>
       {navItems.map((item) => {
-        // Filter children based on permissions and features
         const filteredChildren = item.children?.filter((child) => {
           const canReadChild = hasPermission(child.resource, 'read');
           if (userType === 'tenant' && child.resource !== 'admin' && child.resource !== 'audit' && child.resource !== 'dashboard') {
@@ -135,14 +138,16 @@ export function Sidebar() {
               href={item.href}
               onClick={() => setMobileOpen(false)}
               className={cn(
-                'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200',
+                'flex items-center gap-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200',
+                collapsed ? 'justify-center px-0' : 'px-3',
                 isActive(item.href)
                   ? 'bg-primary/80 text-white shadow-lg shadow-primary/20'
                   : 'text-white/60 hover:text-white hover:bg-white/10'
               )}
+              title={collapsed ? item.label : undefined}
             >
-              {item.icon}
-              <span>{item.label}</span>
+              <span className={collapsed ? '' : ''}>{item.icon}</span>
+              {!collapsed && <span>{item.label}</span>}
             </Link>
           );
         }
@@ -153,17 +158,23 @@ export function Sidebar() {
             <button
               onClick={() => toggleExpand(item.label)}
               className={cn(
-                'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium w-full transition-all duration-200',
+                'flex items-center gap-3 py-2.5 rounded-lg text-sm font-medium w-full transition-all duration-200',
+                collapsed ? 'justify-center px-0' : 'px-3',
                 isChildActive(item)
                   ? 'text-white bg-white/5'
                   : 'text-white/60 hover:text-white hover:bg-white/10'
               )}
+              title={collapsed ? item.label : undefined}
             >
-              {item.icon}
-              <span className="flex-1 text-left">{item.label}</span>
-              {isExp ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+              <span>{item.icon}</span>
+              {!collapsed && (
+                <>
+                  <span className="flex-1 text-left">{item.label}</span>
+                  {isExp ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+                </>
+              )}
             </button>
-            {isExp && filteredChildren && filteredChildren.length > 0 && (
+            {isExp && filteredChildren && filteredChildren.length > 0 && !collapsed && (
               <div className="ml-4 mt-1 space-y-0.5 border-l border-white/10 pl-3">
                 {filteredChildren.map((child) => (
                   <Link
@@ -193,7 +204,7 @@ export function Sidebar() {
     <>
       {/* Mobile toggle */}
       <button
-        className="lg:hidden fixed top-4 left-4 z-50 p-2 glass rounded-lg text-white"
+        className="lg:hidden fixed top-4 left-4 z-50 p-2.5 glass rounded-xl text-white shadow-lg"
         onClick={() => setMobileOpen(true)}
       >
         <Menu size={24} />
@@ -202,7 +213,7 @@ export function Sidebar() {
       {/* Mobile overlay */}
       {mobileOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+          className="lg:hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
           onClick={() => setMobileOpen(false)}
         />
       )}
@@ -210,19 +221,37 @@ export function Sidebar() {
       {/* Sidebar */}
       <aside
         className={cn(
-          'fixed lg:static inset-y-0 left-0 z-50 w-64 glass-dark flex flex-col transition-transform duration-300',
+          'fixed lg:relative inset-y-0 left-0 z-50 glass-dark flex flex-col transition-all duration-300',
           'lg:translate-x-0',
-          mobileOpen ? 'translate-x-0' : '-translate-x-full'
+          mobileOpen ? 'translate-x-0' : '-translate-x-full',
+          collapsed ? 'w-20' : 'w-64'
         )}
       >
         {/* Logo */}
-        <div className="flex items-center justify-between px-4 py-5 border-b border-white/10">
+        <div className={cn(
+          "flex items-center border-b border-white/10",
+          collapsed ? "justify-center px-2 py-5" : "justify-between px-4 py-5"
+        )}>
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
-              <ShoppingCart size={18} className="text-white" />
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary via-secondary to-purple-600 flex items-center justify-center shadow-lg">
+              <ShoppingCart size={20} className="text-white" />
             </div>
-            <span className="text-lg font-bold text-white">OmniPOS</span>
+            {!collapsed && <span className="text-lg font-bold text-white">OmniPOS</span>}
           </div>
+          <button
+            className="hidden lg:block p-1.5 rounded-lg hover:bg-white/10 text-white/60 hover:text-white transition-colors"
+            onClick={() => setCollapsed(!collapsed)}
+            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          >
+            <svg 
+              className={cn("w-5 h-5 transition-transform", collapsed && "rotate-180")} 
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+            </svg>
+          </button>
           <button
             className="lg:hidden p-1 rounded hover:bg-white/10 text-white/60"
             onClick={() => setMobileOpen(false)}
@@ -234,8 +263,13 @@ export function Sidebar() {
         {renderNav()}
 
         {/* Footer */}
-        <div className="px-4 py-3 border-t border-white/10">
-          <p className="text-xs text-white/30">v1.0 ERP-MRP System</p>
+        <div className={cn("border-t border-white/10 py-4", collapsed ? "px-2" : "px-4")}>
+          <p className={cn(
+            "text-xs text-white/30",
+            collapsed && "text-center"
+          )}>
+            {collapsed ? "v1.0" : "v1.0 ERP-MRP System"}
+          </p>
         </div>
       </aside>
     </>

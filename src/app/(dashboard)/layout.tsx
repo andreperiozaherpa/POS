@@ -19,12 +19,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   // Sync tenant from auth store to tenant store and filter data
   useEffect(() => {
     if (userType === 'tenant' && currentTenant) {
-      // Always sync tenant to tenantStore
       setCurrentTenant(currentTenant);
-      // Always filter inventory data by tenant
       setTenantFilter(currentTenant.id);
     } else if (userType === 'platform') {
-      // Platform users see all data
       setTenantFilter(null);
     }
   }, [userType, currentTenant, setCurrentTenant, setTenantFilter]);
@@ -38,18 +35,26 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center bg-animated">
         <div className="animate-pulse text-white/40">Loading...</div>
       </div>
     );
   }
 
   return (
-    <div className="flex h-screen overflow-hidden">
+    <div className="flex h-screen overflow-hidden bg-animated">
+      {/* Floating orbs for depth */}
+      <div className="bg-orbs">
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+        <div className="orb orb-3" />
+        <div className="orb orb-4" />
+      </div>
+      
       <Sidebar />
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col overflow-hidden relative z-10">
         <Header />
-        <main className="flex-1 overflow-y-auto p-4 lg:p-6">
+        <main className="flex-1 overflow-y-auto p-4 md:p-5 lg:p-6">
           <RouteGuard>
             {children}
           </RouteGuard>
