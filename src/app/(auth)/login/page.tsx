@@ -36,20 +36,16 @@ export default function LoginPage() {
 
   const fillCredentials = (type: string) => {
     const credentials: Record<string, { email: string; password: string }> = {
-      // Platform
       'superadmin': { email: 'superadmin@omnisaas.id', password: 'super123' },
-      // WN (Wangi Nusantara)
       'wn-admin': { email: 'admin@wanginusantara.id', password: 'admin123' },
       'wn-manager': { email: 'manager@wanginusantara.id', password: 'mgr123' },
       'wn-cashier': { email: 'cashier@wanginusantara.id', password: 'cash123' },
       'wn-warehouse': { email: 'warehouse1@wanginusantara.id', password: 'wh123' },
       'wn-finance': { email: 'finance@wanginusantara.id', password: 'fin123' },
-      // BDI (Beauty Indo)
       'bdi-admin': { email: 'admin@beautyindo.id', password: 'admin123' },
       'bdi-manager': { email: 'manager@beautyindo.id', password: 'mgr123' },
       'bdi-sales': { email: 'sales1@beautyindo.id', password: 'sales123' },
       'bdi-warehouse': { email: 'warehouse1@beautyindo.id', password: 'wh123' },
-      // FD (Fragrance Distributor)
       'fd-admin': { email: 'admin@fragrancedist.id', password: 'admin123' },
       'fd-prod': { email: 'prod1@fragrancedist.id', password: 'prod123' },
       'fd-sales': { email: 'sales1@fragrancedist.id', password: 'sales123' },
@@ -66,22 +62,22 @@ export default function LoginPage() {
 
   return (
     <div className="animated-gradient min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Floating orbs */}
+      {/* Soft floating orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-purple-500/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
-        <div className="absolute top-1/2 right-1/3 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }} />
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-violet-400/15 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
+        <div className="absolute top-1/2 right-1/3 w-64 h-64 bg-cyan-400/15 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }} />
       </div>
       
       {/* Login Card */}
-      <div className="glass-light rounded-3xl p-8 w-full max-w-md shadow-2xl shadow-black/40 relative z-10 animate-fade-in">
+      <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-8 w-full max-w-md shadow-2xl shadow-blue-500/10 relative z-10 animate-fade-in border border-white">
         {/* Logo */}
         <div className="flex flex-col items-center mb-8">
-          <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary via-secondary to-purple-600 flex items-center justify-center mb-4 shadow-xl shadow-primary/30">
+          <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500 via-blue-600 to-violet-600 flex items-center justify-center mb-4 shadow-xl shadow-blue-500/20">
             <ShoppingCart size={36} className="text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-white bg-gradient-to-r from-white via-white/90 to-white/70 bg-clip-text">OmniPOS</h1>
-          <p className="text-sm text-white/50 mt-1">Multi-Tenant ERP-MRP System</p>
+          <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">OmniPOS</h1>
+          <p className="text-sm text-slate-500 mt-1">Multi-Tenant ERP-MRP System</p>
         </div>
 
         {/* Form */}
@@ -106,14 +102,14 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-[34px] text-white/40 hover:text-white/60 transition-colors"
+              className="absolute right-3 top-[34px] text-slate-400 hover:text-slate-600 transition-colors"
             >
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
           </div>
 
           {error && (
-            <div className="bg-error/20 border border-error/30 rounded-lg px-4 py-2 text-sm text-red-300">
+            <div className="bg-red-50 border border-red-200 rounded-lg px-4 py-2 text-sm text-red-600">
               {error}
             </div>
           )}
@@ -124,9 +120,9 @@ export default function LoginPage() {
               id="remember"
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
-              className="rounded border-white/20 bg-white/10 text-primary focus:ring-primary/50"
+              className="rounded border-slate-300 text-blue-500 focus:ring-blue-500"
             />
-            <label htmlFor="remember" className="text-sm text-white/60">
+            <label htmlFor="remember" className="text-sm text-slate-600">
               Remember me
             </label>
           </div>
@@ -150,11 +146,11 @@ export default function LoginPage() {
         </form>
 
         {/* Demo Credentials */}
-        <div className="mt-6 pt-4 border-t border-white/10">
-          <p className="text-xs text-white/40 text-center mb-3">Demo Credentials</p>
+        <div className="mt-6 pt-4 border-t border-slate-200">
+          <p className="text-xs text-slate-400 text-center mb-3">Demo Credentials</p>
           
           {/* Platform */}
-          <p className="text-[10px] text-white/30 uppercase tracking-wider mb-2">Platform</p>
+          <p className="text-[10px] text-slate-400 uppercase tracking-wider mb-2">Platform</p>
           <div className="grid grid-cols-3 gap-1.5 mb-3">
             {[
               { key: 'superadmin', label: 'Super Admin' },
@@ -163,7 +159,7 @@ export default function LoginPage() {
                 key={cred.key}
                 type="button"
                 onClick={() => fillCredentials(cred.key)}
-                className="glass rounded-lg p-2 text-xs text-white/60 hover:text-white hover:bg-white/10 transition-colors text-center"
+                className="bg-slate-100 hover:bg-blue-50 rounded-lg p-2 text-xs text-slate-600 hover:text-blue-600 transition-colors text-center border border-transparent hover:border-blue-200"
               >
                 <p className="font-semibold">{cred.label}</p>
               </button>
@@ -171,7 +167,7 @@ export default function LoginPage() {
           </div>
 
           {/* WN */}
-          <p className="text-[10px] text-primary/60 uppercase tracking-wider mb-2">Wangi Nusantara</p>
+          <p className="text-[10px] text-blue-600 uppercase tracking-wider mb-2">Wangi Nusantara</p>
           <div className="grid grid-cols-3 gap-1.5 mb-3">
             {[
               { key: 'wn-admin', label: 'Admin' },
@@ -184,7 +180,7 @@ export default function LoginPage() {
                 key={cred.key}
                 type="button"
                 onClick={() => fillCredentials(cred.key)}
-                className="glass rounded-lg p-2 text-xs text-white/60 hover:text-white hover:bg-white/10 transition-colors text-center"
+                className="bg-slate-100 hover:bg-blue-50 rounded-lg p-2 text-xs text-slate-600 hover:text-blue-600 transition-colors text-center border border-transparent hover:border-blue-200"
               >
                 <p className="font-semibold">{cred.label}</p>
               </button>
@@ -192,7 +188,7 @@ export default function LoginPage() {
           </div>
 
           {/* BDI */}
-          <p className="text-[10px] text-purple-400/60 uppercase tracking-wider mb-2">Beauty Indo</p>
+          <p className="text-[10px] text-violet-600 uppercase tracking-wider mb-2">Beauty Indo</p>
           <div className="grid grid-cols-3 gap-1.5 mb-3">
             {[
               { key: 'bdi-admin', label: 'Admin' },
@@ -204,7 +200,7 @@ export default function LoginPage() {
                 key={cred.key}
                 type="button"
                 onClick={() => fillCredentials(cred.key)}
-                className="glass rounded-lg p-2 text-xs text-white/60 hover:text-white hover:bg-white/10 transition-colors text-center"
+                className="bg-slate-100 hover:bg-violet-50 rounded-lg p-2 text-xs text-slate-600 hover:text-violet-600 transition-colors text-center border border-transparent hover:border-violet-200"
               >
                 <p className="font-semibold">{cred.label}</p>
               </button>
@@ -212,7 +208,7 @@ export default function LoginPage() {
           </div>
 
           {/* FD */}
-          <p className="text-[10px] text-accent/60 uppercase tracking-wider mb-2">Fragrance Distributor</p>
+          <p className="text-[10px] text-cyan-600 uppercase tracking-wider mb-2">Fragrance Distributor</p>
           <div className="grid grid-cols-3 gap-1.5">
             {[
               { key: 'fd-admin', label: 'Admin' },
@@ -225,7 +221,7 @@ export default function LoginPage() {
                 key={cred.key}
                 type="button"
                 onClick={() => fillCredentials(cred.key)}
-                className="glass rounded-lg p-2 text-xs text-white/60 hover:text-white hover:bg-white/10 transition-colors text-center"
+                className="bg-slate-100 hover:bg-cyan-50 rounded-lg p-2 text-xs text-slate-600 hover:text-cyan-600 transition-colors text-center border border-transparent hover:border-cyan-200"
               >
                 <p className="font-semibold">{cred.label}</p>
               </button>

@@ -11,14 +11,14 @@ export function Header() {
   const lowStockCount = getLowStockProducts().length;
 
   return (
-    <header className="glass sticky top-0 z-30 flex items-center justify-between px-4 md:px-5 lg:px-6 py-3 border-b border-white/10">
+    <header className="glass sticky top-0 z-30 flex items-center justify-between px-4 md:px-5 lg:px-6 py-3 border-b border-slate-200/50">
       <div className="flex items-center gap-4 pl-12 lg:pl-0">
         <TenantSwitcher />
       </div>
 
       <div className="flex items-center gap-2 md:gap-3">
         <div className="relative">
-          <button className="p-2 rounded-xl hover:bg-white/10 transition-colors text-white/60 hover:text-white">
+          <button className="p-2 rounded-xl hover:bg-blue-50 transition-colors text-slate-500 hover:text-blue-600">
             <Bell size={20} />
           </button>
           {lowStockCount > 0 && (
@@ -28,8 +28,8 @@ export function Header() {
           )}
         </div>
         <div className={cn(
-          "text-sm text-white/40 hidden sm:block",
-          "px-3 py-1.5 rounded-lg bg-white/5"
+          "text-sm text-slate-500 hidden sm:block",
+          "px-3 py-1.5 rounded-lg bg-slate-100"
         )}>
           {new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
         </div>
