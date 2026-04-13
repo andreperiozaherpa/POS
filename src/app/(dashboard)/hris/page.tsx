@@ -20,7 +20,7 @@ export default function HRISPage() {
   if (!currentTenant) {
     return (
       <div className="flex items-center justify-center h-full">
-        <p className="text-white/50">Loading...</p>
+        <p className="text-slate-500">Loading...</p>
       </div>
     );
   }
@@ -28,8 +28,8 @@ export default function HRISPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">HRIS Dashboard</h1>
-        <p className="text-sm text-white/50">
+        <h1 className="text-2xl font-bold text-slate-800">HRIS Dashboard</h1>
+        <p className="text-sm text-slate-500">
           Human Resource Information System - {currentTenant.name}
         </p>
       </div>
@@ -37,19 +37,19 @@ export default function HRISPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <GlassCard className="flex items-center gap-4">
           <div className="p-3 rounded-xl bg-blue-500/10"><Users size={24} className="text-blue-400" /></div>
-          <div><p className="text-xs text-white/50">Total Karyawan</p><p className="text-xl font-bold text-white">{tenantEmployees.length}</p></div>
+          <div><p className="text-xs text-slate-500">Total Karyawan</p><p className="text-xl font-bold text-slate-800">{tenantEmployees.length}</p></div>
         </GlassCard>
         <GlassCard className="flex items-center gap-4">
           <div className="p-3 rounded-xl bg-green-500/10"><UserCheck size={24} className="text-green-400" /></div>
-          <div><p className="text-xs text-white/50">Aktif</p><p className="text-xl font-bold text-white">{activeEmployees}</p></div>
+          <div><p className="text-xs text-slate-500">Aktif</p><p className="text-xl font-bold text-slate-800">{activeEmployees}</p></div>
         </GlassCard>
         <GlassCard className="flex items-center gap-4">
           <div className="p-3 rounded-xl bg-green-500/10"><Clock size={24} className="text-green-400" /></div>
-          <div><p className="text-xs text-white/50">Hadir Hari Ini</p><p className="text-xl font-bold text-white">{presentToday}</p></div>
+          <div><p className="text-xs text-slate-500">Hadir Hari Ini</p><p className="text-xl font-bold text-slate-800">{presentToday}</p></div>
         </GlassCard>
         <GlassCard className="flex items-center gap-4">
           <div className="p-3 rounded-xl bg-orange-500/10"><Clock size={24} className="text-orange-400" /></div>
-          <div><p className="text-xs text-white/50">Terlambat</p><p className="text-xl font-bold text-white">{lateToday}</p></div>
+          <div><p className="text-xs text-slate-500">Terlambat</p><p className="text-xl font-bold text-slate-800">{lateToday}</p></div>
         </GlassCard>
       </div>
 
@@ -63,10 +63,10 @@ export default function HRISPage() {
             <GlassCard hover className="flex items-center gap-3">
               <item.icon size={20} className={item.color} />
               <div className="flex-1">
-                <p className="text-sm font-medium text-white">{item.label}</p>
-                <p className="text-xs text-white/40">{item.desc}</p>
+                <p className="text-sm font-medium text-slate-800">{item.label}</p>
+                <p className="text-xs text-slate-400">{item.desc}</p>
               </div>
-              <ArrowRight size={16} className="text-white/30" />
+              <ArrowRight size={16} className="text-slate-300" />
             </GlassCard>
           </Link>
         ))}

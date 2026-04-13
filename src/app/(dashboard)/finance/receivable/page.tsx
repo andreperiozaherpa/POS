@@ -39,34 +39,34 @@ export default function ReceivablePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Accounts Receivable</h1>
-        <p className="text-sm text-white/50">Piutang dari customer</p>
+        <h1 className="text-2xl font-bold text-slate-800">Accounts Receivable</h1>
+        <p className="text-sm text-slate-800/50">Piutang dari customer</p>
       </div>
 
       <div className="glass rounded-xl overflow-hidden">
         <table className="w-full">
           <thead>
             <tr className="border-b border-white/10">
-              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Customer</th>
-              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Invoice</th>
-              <th className="px-4 py-3 text-right text-xs font-semibold uppercase text-white/60">Jumlah</th>
-              <th className="px-4 py-3 text-right text-xs font-semibold uppercase text-white/60">Dibayar</th>
-              <th className="px-4 py-3 text-right text-xs font-semibold uppercase text-white/60">Sisa</th>
-              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Jatuh Tempo</th>
-              <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-white/60">Status</th>
-              <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-white/60">Aksi</th>
+              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Customer</th>
+              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Invoice</th>
+              <th className="px-4 py-3 text-right text-xs font-semibold uppercase text-slate-500">Jumlah</th>
+              <th className="px-4 py-3 text-right text-xs font-semibold uppercase text-slate-500">Dibayar</th>
+              <th className="px-4 py-3 text-right text-xs font-semibold uppercase text-slate-500">Sisa</th>
+              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Jatuh Tempo</th>
+              <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-slate-500">Status</th>
+              <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-slate-500">Aksi</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/5">
             {receivables.map((r) => (
               <tr key={r.id} className="hover:bg-white/5 transition-colors">
-                <td className="px-4 py-3 text-sm text-white font-medium">{r.customerName}</td>
-                <td className="px-4 py-3 text-sm text-white/60">{r.invoiceNo}</td>
-                <td className="px-4 py-3 text-sm text-white text-right">{formatCurrency(r.amount)}</td>
-                <td className="px-4 py-3 text-sm text-white/60 text-right">{formatCurrency(r.paidAmount)}</td>
+                <td className="px-4 py-3 text-sm text-slate-800 font-medium">{r.customerName}</td>
+                <td className="px-4 py-3 text-sm text-slate-500">{r.invoiceNo}</td>
+                <td className="px-4 py-3 text-sm text-slate-800 text-right">{formatCurrency(r.amount)}</td>
+                <td className="px-4 py-3 text-sm text-slate-500 text-right">{formatCurrency(r.paidAmount)}</td>
                 <td className="px-4 py-3 text-sm font-semibold text-blue-400 text-right">{formatCurrency(r.amount - r.paidAmount)}</td>
                 <td className="px-4 py-3 text-sm">
-                  <span className={isOverdue(r.dueDate) && r.status !== 'paid' ? 'text-red-400' : 'text-white/60'}>
+                  <span className={isOverdue(r.dueDate) && r.status !== 'paid' ? 'text-red-400' : 'text-slate-500'}>
                     {formatDate(r.dueDate)}
                     {isOverdue(r.dueDate) && r.status !== 'paid' && <AlertTriangle size={12} className="inline ml-1" />}
                   </span>

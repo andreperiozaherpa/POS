@@ -51,15 +51,15 @@ export default function StockOutPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Barang Keluar</h1>
-        <p className="text-sm text-white/50">Catat barang yang keluar dari inventory</p>
+        <h1 className="text-2xl font-bold text-slate-800">Barang Keluar</h1>
+        <p className="text-sm text-slate-500">Catat barang yang keluar dari inventory</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <GlassCard>
           <div className="flex items-center gap-2 mb-4">
             <PackageMinus size={20} className="text-orange-400" />
-            <h2 className="text-lg font-semibold text-white">Form Barang Keluar</h2>
+            <h2 className="text-lg font-semibold text-slate-800">Form Barang Keluar</h2>
           </div>
           <form onSubmit={handleSubmit} className="space-y-4">
             <GlassSelect label="Produk" options={availableProducts.map((p) => ({ value: p.id, label: `${p.sku} - ${p.name} (Stok: ${p.currentStock})` }))} value={productId} onChange={(e) => setProductId(e.target.value)} placeholder="Pilih produk..." />
@@ -73,9 +73,9 @@ export default function StockOutPage() {
         </GlassCard>
 
         <GlassCard>
-          <h2 className="text-lg font-semibold text-white mb-4">Riwayat Barang Keluar</h2>
+          <h2 className="text-lg font-semibold text-slate-800 mb-4">Riwayat Barang Keluar</h2>
           {recentMovements.length === 0 ? (
-            <p className="text-sm text-white/40">Belum ada riwayat</p>
+            <p className="text-sm text-slate-400">Belum ada riwayat</p>
           ) : (
             <div className="space-y-2">
               {recentMovements.map((m) => {
@@ -83,8 +83,8 @@ export default function StockOutPage() {
                 return (
                   <div key={m.id} className="glass rounded-lg p-3 flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-white font-medium">{product?.name || m.productId}</p>
-                      <p className="text-xs text-white/40">{m.reference || 'No ref'} &middot; {m.notes || '-'}</p>
+                      <p className="text-sm text-slate-800 font-medium">{product?.name || m.productId}</p>
+                      <p className="text-xs text-slate-400">{m.reference || 'No ref'} &middot; {m.notes || '-'}</p>
                     </div>
                     <span className="text-sm font-bold text-red-400">-{m.quantity}</span>
                   </div>

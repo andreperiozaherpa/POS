@@ -18,6 +18,8 @@ import {
   dummyEmployees,
   dummyShifts,
   dummyAttendances,
+  dummyProductionOrders,
+  dummyAuditLogs,
 } from '@/data/dummy-data';
 
 // Hook to get tenant-filtered data
@@ -225,5 +227,27 @@ export function useTenantRoles() {
     if (userType === 'platform') return allTenantRoles;
     if (!currentTenant) return [];
     return allTenantRoles.filter(r => r.tenantId === currentTenant.id && r.isActive);
+  }, [userType, currentTenant]);
+}
+
+// Hook to get production orders
+export function useTenantProductionOrders() {
+  const { userType, currentTenant } = useAuthStore();
+  
+  return useMemo(() => {
+    if (userType === 'platform') return dummyProductionOrders;
+    if (!currentTenant) return [];
+    return dummyProductionOrders.filter(p => p.tenantId === currentTenant.id);
+  }, [userType, currentTenant]);
+}
+
+// Hook to get audit logs
+export function useTenantAuditLogs() {
+  const { userType, currentTenant } = useAuthStore();
+  
+  return useMemo(() => {
+    if (userType === 'platform') return dummyAuditLogs;
+    if (!currentTenant) return [];
+    return dummyAuditLogs.filter(l => l.tenantId === currentTenant.id);
   }, [userType, currentTenant]);
 }

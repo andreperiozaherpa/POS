@@ -48,15 +48,15 @@ export function UserMenu() {
     <div ref={ref} className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 glass rounded-lg px-3 py-2 text-sm text-white/80 hover:text-white transition-colors"
+        className="flex items-center gap-2 glass rounded-xl px-3 py-2 text-sm text-slate-700 hover:text-slate-800 transition-colors"
       >
-        <div className="w-7 h-7 rounded-full bg-gradient-to-br from-secondary to-accent flex items-center justify-center">
+        <div className="w-7 h-7 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
           <User size={14} className="text-white" />
         </div>
         <div className="hidden sm:flex flex-col items-start">
           <span className="text-sm font-medium">{user.name}</span>
           {tenantName && (
-            <span className="text-xs text-white/50 flex items-center gap-1">
+            <span className="text-xs text-slate-500 flex items-center gap-1">
               <Building2 size={10} />
               {tenantName}
             </span>
@@ -66,12 +66,12 @@ export function UserMenu() {
       </button>
 
       {isOpen && (
-        <div className="absolute top-full right-0 mt-2 w-64 glass-light rounded-xl shadow-2xl shadow-black/30 overflow-hidden z-50">
-          <div className="p-4 border-b border-white/10">
-            <p className="text-sm font-semibold text-white">{user.name}</p>
-            <p className="text-xs text-white/50">{user.email}</p>
+        <div className="absolute top-full right-0 mt-2 w-64 glass-light rounded-xl shadow-2xl shadow-black/20 overflow-hidden z-50">
+          <div className="p-4 border-b border-slate-200/50">
+            <p className="text-sm font-semibold text-slate-800">{user.name}</p>
+            <p className="text-xs text-slate-500">{user.email}</p>
             {tenantName && (
-              <p className="text-xs text-white/40 mt-1 flex items-center gap-1">
+              <p className="text-xs text-slate-500 mt-1 flex items-center gap-1">
                 <Building2 size={10} />
                 {tenantName}
               </p>
@@ -81,7 +81,7 @@ export function UserMenu() {
           <div className="p-2">
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2 w-full px-3 py-2 rounded-lg text-sm text-red-400 hover:bg-red-500/10 transition-colors"
+              className="flex items-center gap-2 w-full px-3 py-2 rounded-lg text-sm text-red-500 hover:bg-red-50 transition-colors"
             >
               <LogOut size={16} />
               Logout

@@ -118,7 +118,7 @@ export default function EmployeesPage() {
   if (!currentTenant) {
     return (
       <div className="flex items-center justify-center h-full">
-        <p className="text-white/50">No tenant selected</p>
+        <p className="text-slate-500">No tenant selected</p>
       </div>
     );
   }
@@ -128,8 +128,8 @@ export default function EmployeesPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Manajemen Karyawan</h1>
-          <p className="text-sm text-white/50">
+          <h1 className="text-2xl font-bold text-slate-800">Manajemen Karyawan</h1>
+          <p className="text-sm text-slate-500">
             Kelola data karyawan untuk {currentTenant.name}
           </p>
         </div>
@@ -139,7 +139,7 @@ export default function EmployeesPage() {
             className={`px-3 py-2 rounded-lg text-sm transition-colors ${
               viewDeleted 
                 ? 'bg-warning/20 text-warning' 
-                : 'text-white/60 hover:text-white hover:bg-white/10'
+                : 'text-slate-500 hover:text-slate-800 hover:bg-white/10'
             }`}
           >
             {viewDeleted ? 'Lihat Aktif' : 'Lihat Nonaktif'}
@@ -162,8 +162,8 @@ export default function EmployeesPage() {
             <UserCheck size={20} className="text-green-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Karyawan Aktif</p>
-            <p className="text-xl font-bold text-white">
+            <p className="text-xs text-slate-500">Karyawan Aktif</p>
+            <p className="text-xl font-bold text-slate-800">
               {employees.filter(e => !e.isDeleted).length}
             </p>
           </div>
@@ -174,8 +174,8 @@ export default function EmployeesPage() {
             <UserX size={20} className="text-red-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Karyawan Nonaktif</p>
-            <p className="text-xl font-bold text-white">
+            <p className="text-xs text-slate-500">Karyawan Nonaktif</p>
+            <p className="text-xl font-bold text-slate-800">
               {employees.filter(e => e.isDeleted).length}
             </p>
           </div>
@@ -186,8 +186,8 @@ export default function EmployeesPage() {
             <Lock size={20} className="text-blue-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Total Cabang</p>
-            <p className="text-xl font-bold text-white">{branches.length}</p>
+            <p className="text-xs text-slate-500">Total Cabang</p>
+            <p className="text-xl font-bold text-slate-800">{branches.length}</p>
           </div>
         </GlassCard>
       </div>
@@ -207,25 +207,25 @@ export default function EmployeesPage() {
           <table className="w-full">
             <thead>
               <tr className="border-b border-white/10">
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">NIK</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Nama</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Posisi</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Cabang</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Bergabung</th>
-                <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-white/60">Status</th>
-                <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-white/60">Aksi</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">NIK</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Nama</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Posisi</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Cabang</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Bergabung</th>
+                <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-slate-500">Status</th>
+                <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-slate-500">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
               {filteredEmployees.map((emp) => (
                 <tr key={emp.id} className={`hover:bg-white/5 transition-colors ${emp.isDeleted ? 'opacity-50' : ''}`}>
-                  <td className="px-4 py-3 text-sm text-white/60 font-mono">{emp.nik}</td>
+                  <td className="px-4 py-3 text-sm text-slate-500 font-mono">{emp.nik}</td>
                   <td className="px-4 py-3">
-                    <p className="text-sm text-white font-medium">{emp.name}</p>
+                    <p className="text-sm text-slate-800 font-medium">{emp.name}</p>
                   </td>
-                  <td className="px-4 py-3 text-sm text-white/70">{emp.position}</td>
-                  <td className="px-4 py-3 text-sm text-white/60">{getBranchName(emp.branchId)}</td>
-                  <td className="px-4 py-3 text-sm text-white/60">{formatDate(emp.joinDate)}</td>
+                  <td className="px-4 py-3 text-sm text-slate-600">{emp.position}</td>
+                  <td className="px-4 py-3 text-sm text-slate-500">{getBranchName(emp.branchId)}</td>
+                  <td className="px-4 py-3 text-sm text-slate-500">{formatDate(emp.joinDate)}</td>
                   <td className="px-4 py-3 text-center">
                     <GlassBadge variant={emp.status === 'active' ? 'success' : 'error'}>
                       {emp.status === 'active' ? 'Aktif' : 'Nonaktif'}
@@ -233,21 +233,21 @@ export default function EmployeesPage() {
                   </td>
                   <td className="px-4 py-3 text-center">
                     <div className="flex justify-center gap-1">
-                      <button onClick={() => setSelectedEmp(emp)} className="p-1.5 rounded-lg hover:bg-white/10 text-white/40 hover:text-white" title="Detail">
+                      <button onClick={() => setSelectedEmp(emp)} className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-slate-800" title="Detail">
                         <Eye size={14} />
                       </button>
                       {!emp.isDeleted && canUpdate && (
-                        <button onClick={() => handleEdit(emp)} className="p-1.5 rounded-lg hover:bg-white/10 text-white/40 hover:text-white" title="Edit">
+                        <button onClick={() => handleEdit(emp)} className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-slate-800" title="Edit">
                           <Edit3 size={14} />
                         </button>
                       )}
                       {!emp.isDeleted && canDelete && (
-                        <button onClick={() => handleDelete(emp)} className="p-1.5 rounded-lg hover:bg-red-500/10 text-white/40 hover:text-red-400" title="Nonaktifkan">
+                        <button onClick={() => handleDelete(emp)} className="p-1.5 rounded-lg hover:bg-red-500/10 text-slate-400 hover:text-red-400" title="Nonaktifkan">
                           <UserX size={14} />
                         </button>
                       )}
                       {emp.isDeleted && canUpdate && (
-                        <button onClick={() => handleRestore(emp)} className="p-1.5 rounded-lg hover:bg-green-500/10 text-white/40 hover:text-green-400" title="Aktifkan">
+                        <button onClick={() => handleRestore(emp)} className="p-1.5 rounded-lg hover:bg-green-500/10 text-slate-400 hover:text-green-400" title="Aktifkan">
                           <RefreshCw size={14} />
                         </button>
                       )}
@@ -257,7 +257,7 @@ export default function EmployeesPage() {
               ))}
               {filteredEmployees.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="px-4 py-8 text-center text-white/40">
+                  <td colSpan={7} className="px-4 py-8 text-center text-slate-400">
                     {viewDeleted ? 'Tidak ada karyawan nonaktif' : 'Tidak ada karyawan aktif'}
                   </td>
                 </tr>
@@ -272,12 +272,12 @@ export default function EmployeesPage() {
         {selectedEmp && (
           <div className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
-              <div><p className="text-xs text-white/50">NIK</p><p className="text-sm text-white">{selectedEmp.nik}</p></div>
-              <div><p className="text-xs text-white/50">Nama</p><p className="text-sm text-white font-medium">{selectedEmp.name}</p></div>
-              <div><p className="text-xs text-white/50">Posisi</p><p className="text-sm text-white">{selectedEmp.position}</p></div>
-              <div><p className="text-xs text-white/50">Cabang</p><p className="text-sm text-white">{getBranchName(selectedEmp.branchId)}</p></div>
-              <div><p className="text-xs text-white/50">Bergabung</p><p className="text-sm text-white">{formatDate(selectedEmp.joinDate)}</p></div>
-              <div><p className="text-xs text-white/50">Status</p><GlassBadge variant={selectedEmp.status === 'active' ? 'success' : 'error'}>{selectedEmp.status === 'active' ? 'Aktif' : 'Nonaktif'}</GlassBadge></div>
+              <div><p className="text-xs text-slate-500">NIK</p><p className="text-sm text-slate-800">{selectedEmp.nik}</p></div>
+              <div><p className="text-xs text-slate-500">Nama</p><p className="text-sm text-slate-800 font-medium">{selectedEmp.name}</p></div>
+              <div><p className="text-xs text-slate-500">Posisi</p><p className="text-sm text-slate-800">{selectedEmp.position}</p></div>
+              <div><p className="text-xs text-slate-500">Cabang</p><p className="text-sm text-slate-800">{getBranchName(selectedEmp.branchId)}</p></div>
+              <div><p className="text-xs text-slate-500">Bergabung</p><p className="text-sm text-slate-800">{formatDate(selectedEmp.joinDate)}</p></div>
+              <div><p className="text-xs text-slate-500">Status</p><GlassBadge variant={selectedEmp.status === 'active' ? 'success' : 'error'}>{selectedEmp.status === 'active' ? 'Aktif' : 'Nonaktif'}</GlassBadge></div>
             </div>
           </div>
         )}
@@ -288,8 +288,8 @@ export default function EmployeesPage() {
         <GlassModal isOpen={showForm} onClose={() => { setShowForm(false); setEditingEmp(null); }} title={editingEmp ? 'Edit Karyawan' : 'Tambah Karyawan'}>
           <div className="space-y-4">
             <div className="glass rounded-lg p-3 mb-4">
-              <p className="text-sm text-white/50">Tenant</p>
-              <p className="text-white font-medium">{currentTenant.name}</p>
+              <p className="text-sm text-slate-500">Tenant</p>
+              <p className="text-slate-800 font-medium">{currentTenant.name}</p>
             </div>
 
             <GlassInput label="NIK *" value={form.nik} onChange={(e) => setForm({ ...form, nik: e.target.value })} placeholder="EMP-XXX" />

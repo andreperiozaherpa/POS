@@ -146,8 +146,8 @@ export default function TenantsManagementPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-white">Tenant Management</h1>
-          <p className="text-white/50">Manage all tenants in the platform</p>
+          <h1 className="text-3xl font-bold text-slate-800">Tenant Management</h1>
+          <p className="text-slate-500">Manage all tenants in the platform</p>
         </div>
         <GlassButton variant="primary" onClick={openCreateModal}>
           <Plus size={18} />
@@ -162,8 +162,8 @@ export default function TenantsManagementPage() {
             <Building2 size={24} className="text-blue-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Total Tenants</p>
-            <p className="text-2xl font-bold text-white">{tenantList.length}</p>
+            <p className="text-xs text-slate-500">Total Tenants</p>
+            <p className="text-2xl font-bold text-slate-800">{tenantList.length}</p>
           </div>
         </GlassCard>
 
@@ -172,8 +172,8 @@ export default function TenantsManagementPage() {
             <Power size={24} className="text-green-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Active</p>
-            <p className="text-2xl font-bold text-white">{tenantList.filter(t => t.status === 'active').length}</p>
+            <p className="text-xs text-slate-500">Active</p>
+            <p className="text-2xl font-bold text-slate-800">{tenantList.filter(t => t.status === 'active').length}</p>
           </div>
         </GlassCard>
 
@@ -182,8 +182,8 @@ export default function TenantsManagementPage() {
             <PowerOff size={24} className="text-red-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Suspended</p>
-            <p className="text-2xl font-bold text-white">{tenantList.filter(t => t.status === 'suspended').length}</p>
+            <p className="text-xs text-slate-500">Suspended</p>
+            <p className="text-2xl font-bold text-slate-800">{tenantList.filter(t => t.status === 'suspended').length}</p>
           </div>
         </GlassCard>
 
@@ -192,8 +192,8 @@ export default function TenantsManagementPage() {
             <Users size={24} className="text-purple-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Total Users</p>
-            <p className="text-2xl font-bold text-white">{allTenantUsers.filter(u => !u.isDeleted).length}</p>
+            <p className="text-xs text-slate-500">Total Users</p>
+            <p className="text-2xl font-bold text-slate-800">{allTenantUsers.filter(u => !u.isDeleted).length}</p>
           </div>
         </GlassCard>
       </div>
@@ -204,14 +204,14 @@ export default function TenantsManagementPage() {
           <table className="w-full">
             <thead>
               <tr className="border-b border-white/10">
-                <th className="text-left py-3 px-4 text-sm font-medium text-white/50">Code</th>
-                <th className="text-left py-3 px-4 text-sm font-medium text-white/50">Name</th>
-                <th className="text-left py-3 px-4 text-sm font-medium text-white/50">Type</th>
-                <th className="text-left py-3 px-4 text-sm font-medium text-white/50">Tier</th>
-                <th className="text-left py-3 px-4 text-sm font-medium text-white/50">Status</th>
-                <th className="text-left py-3 px-4 text-sm font-medium text-white/50">Users</th>
-                <th className="text-left py-3 px-4 text-sm font-medium text-white/50">Valid Until</th>
-                <th className="text-right py-3 px-4 text-sm font-medium text-white/50">Actions</th>
+                <th className="text-left py-3 px-4 text-sm font-medium text-slate-500">Code</th>
+                <th className="text-left py-3 px-4 text-sm font-medium text-slate-500">Name</th>
+                <th className="text-left py-3 px-4 text-sm font-medium text-slate-500">Type</th>
+                <th className="text-left py-3 px-4 text-sm font-medium text-slate-500">Tier</th>
+                <th className="text-left py-3 px-4 text-sm font-medium text-slate-500">Status</th>
+                <th className="text-left py-3 px-4 text-sm font-medium text-slate-500">Users</th>
+                <th className="text-left py-3 px-4 text-sm font-medium text-slate-500">Valid Until</th>
+                <th className="text-right py-3 px-4 text-sm font-medium text-slate-500">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
@@ -220,16 +220,16 @@ export default function TenantsManagementPage() {
                 return (
                   <tr key={tenant.id} className="hover:bg-white/5 transition-colors">
                     <td className="py-3 px-4">
-                      <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 text-white font-bold text-sm">
+                      <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 text-slate-800 font-bold text-sm">
                         {tenant.code}
                       </span>
                     </td>
                     <td className="py-3 px-4">
-                      <p className="text-white font-medium">{tenant.name}</p>
-                      <p className="text-xs text-white/40">ID: {tenant.id}</p>
+                      <p className="text-slate-800 font-medium">{tenant.name}</p>
+                      <p className="text-xs text-slate-400">ID: {tenant.id}</p>
                     </td>
                     <td className="py-3 px-4">
-                      <span className="text-white/70 capitalize">{tenant.type}</span>
+                      <span className="text-slate-600 capitalize">{tenant.type}</span>
                     </td>
                     <td className="py-3 px-4">
                       <GlassBadge variant={getTierColor(tenant.subscriptionTier)}>
@@ -242,13 +242,13 @@ export default function TenantsManagementPage() {
                       </GlassBadge>
                     </td>
                     <td className="py-3 px-4">
-                      <div className="flex items-center gap-1 text-white/70">
+                      <div className="flex items-center gap-1 text-slate-600">
                         <Users size={14} />
                         <span>{stats.userCount}</span>
                       </div>
                     </td>
                     <td className="py-3 px-4">
-                      <div className="flex items-center gap-1 text-white/70">
+                      <div className="flex items-center gap-1 text-slate-600">
                         <Calendar size={14} />
                         <span>{tenant.validUntil}</span>
                       </div>
@@ -257,14 +257,14 @@ export default function TenantsManagementPage() {
                       <div className="flex items-center justify-end gap-2">
                         <button
                           onClick={() => setViewingTenant(tenant)}
-                          className="p-2 rounded-lg hover:bg-white/10 text-white/40 hover:text-white transition-colors"
+                          className="p-2 rounded-lg hover:bg-white/10 text-slate-400 hover:text-slate-800 transition-colors"
                           title="View Details"
                         >
                           <Package size={16} />
                         </button>
                         <button
                           onClick={() => openEditModal(tenant)}
-                          className="p-2 rounded-lg hover:bg-white/10 text-white/40 hover:text-white transition-colors"
+                          className="p-2 rounded-lg hover:bg-white/10 text-slate-400 hover:text-slate-800 transition-colors"
                           title="Edit"
                         >
                           <Edit2 size={16} />
@@ -362,8 +362,8 @@ export default function TenantsManagementPage() {
       >
         <div className="space-y-4">
           <div className="glass rounded-lg p-3 mb-4">
-            <p className="text-sm text-white/50">Tenant Code</p>
-            <p className="text-lg font-bold text-white">{editingTenant?.code}</p>
+            <p className="text-sm text-slate-500">Tenant Code</p>
+            <p className="text-lg font-bold text-slate-800">{editingTenant?.code}</p>
           </div>
 
           <GlassInput
@@ -424,10 +424,10 @@ export default function TenantsManagementPage() {
           <div className="space-y-6">
             <div className="flex items-start gap-4">
               <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
-                <span className="text-2xl font-bold text-white">{viewingTenant.code}</span>
+                <span className="text-2xl font-bold text-slate-800">{viewingTenant.code}</span>
               </div>
               <div className="flex-1">
-                <h3 className="text-xl font-bold text-white">{viewingTenant.name}</h3>
+                <h3 className="text-xl font-bold text-slate-800">{viewingTenant.name}</h3>
                 <div className="flex items-center gap-2 mt-2">
                   <GlassBadge variant={getStatusColor(viewingTenant.status)}>
                     {viewingTenant.status}
@@ -441,20 +441,20 @@ export default function TenantsManagementPage() {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="glass rounded-lg p-4">
-                <p className="text-sm text-white/50 mb-1">Business Type</p>
-                <p className="text-white capitalize">{viewingTenant.type}</p>
+                <p className="text-sm text-slate-500 mb-1">Business Type</p>
+                <p className="text-slate-800 capitalize">{viewingTenant.type}</p>
               </div>
               <div className="glass rounded-lg p-4">
-                <p className="text-sm text-white/50 mb-1">Tenant ID</p>
-                <p className="text-white font-mono text-sm">{viewingTenant.id}</p>
+                <p className="text-sm text-slate-500 mb-1">Tenant ID</p>
+                <p className="text-slate-800 font-mono text-sm">{viewingTenant.id}</p>
               </div>
               <div className="glass rounded-lg p-4">
-                <p className="text-sm text-white/50 mb-1">Created At</p>
-                <p className="text-white">{viewingTenant.createdAt}</p>
+                <p className="text-sm text-slate-500 mb-1">Created At</p>
+                <p className="text-slate-800">{viewingTenant.createdAt}</p>
               </div>
               <div className="glass rounded-lg p-4">
-                <p className="text-sm text-white/50 mb-1">Valid Until</p>
-                <p className="text-white">{viewingTenant.validUntil}</p>
+                <p className="text-sm text-slate-500 mb-1">Valid Until</p>
+                <p className="text-slate-800">{viewingTenant.validUntil}</p>
               </div>
             </div>
 
@@ -468,8 +468,8 @@ export default function TenantsManagementPage() {
                         <Users size={20} className="text-blue-400" />
                       </div>
                       <div>
-                        <p className="text-2xl font-bold text-white">{stats.userCount}</p>
-                        <p className="text-sm text-white/50">Active Users</p>
+                        <p className="text-2xl font-bold text-slate-800">{stats.userCount}</p>
+                        <p className="text-sm text-slate-500">Active Users</p>
                       </div>
                     </div>
                   </div>
@@ -479,8 +479,8 @@ export default function TenantsManagementPage() {
                         <Package size={20} className="text-purple-400" />
                       </div>
                       <div>
-                        <p className="text-2xl font-bold text-white">{stats.subscription?.maxUsers || '∞'}</p>
-                        <p className="text-sm text-white/50">Max Users</p>
+                        <p className="text-2xl font-bold text-slate-800">{stats.subscription?.maxUsers || '∞'}</p>
+                        <p className="text-sm text-slate-500">Max Users</p>
                       </div>
                     </div>
                   </div>
@@ -489,17 +489,17 @@ export default function TenantsManagementPage() {
             })()}
 
             <div className="glass rounded-lg p-4">
-              <h4 className="text-sm font-semibold text-white mb-3">Subscription Features</h4>
+              <h4 className="text-sm font-semibold text-slate-800 mb-3">Subscription Features</h4>
               {(() => {
                 const stats = getTenantStats(viewingTenant.id);
                 const features = stats.subscription?.features;
-                if (!features) return <p className="text-white/50">No subscription data</p>;
+                if (!features) return <p className="text-slate-500">No subscription data</p>;
                 
                 return (
                   <div className="grid grid-cols-2 gap-2">
                     {Object.entries(features).map(([key, value]) => (
                       <div key={key} className="flex items-center justify-between py-1">
-                        <span className="text-sm text-white/70 capitalize">{key.replace(/([A-Z])/g, ' $1').trim()}</span>
+                        <span className="text-sm text-slate-600 capitalize">{key.replace(/([A-Z])/g, ' $1').trim()}</span>
                         <GlassBadge variant={value ? 'success' : 'default'}>
                           {value ? 'Enabled' : 'Disabled'}
                         </GlassBadge>

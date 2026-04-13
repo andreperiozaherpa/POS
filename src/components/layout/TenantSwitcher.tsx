@@ -76,7 +76,7 @@ export function TenantSwitcher() {
   // Platform users don't need tenant switcher
   if (userType === 'platform') {
     return (
-      <div className="flex items-center gap-2 px-3 py-2 text-sm text-white/60">
+      <div className="flex items-center gap-2 px-3 py-2 text-sm text-slate-600">
         <Building2 size={16} className="text-primary" />
         <span>Platform Admin</span>
       </div>
@@ -89,13 +89,13 @@ export function TenantSwitcher() {
     <div ref={ref} className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 glass rounded-lg px-3 py-2 text-sm text-white/80 hover:text-white transition-colors max-w-[350px]"
+        className="flex items-center gap-2 glass rounded-xl px-3 py-2 text-sm text-slate-700 hover:text-slate-800 transition-colors max-w-[350px]"
       >
         <Building2 size={16} className="shrink-0 text-primary" />
         <div className="flex flex-col items-start truncate">
           <span className="truncate font-medium">{displayText}</span>
           {subtitleText && (
-            <span className="text-xs text-white/40 truncate">{subtitleText}</span>
+            <span className="text-xs text-slate-500 truncate">{subtitleText}</span>
           )}
         </div>
         {availableBranches.length > 1 && (
@@ -104,10 +104,10 @@ export function TenantSwitcher() {
       </button>
 
       {isOpen && availableBranches.length > 1 && (
-        <div className="absolute top-full left-0 mt-2 w-72 glass-light rounded-xl shadow-2xl shadow-black/30 overflow-hidden z-50">
-          <div className="p-3 border-b border-white/10">
-            <p className="text-sm font-semibold text-white">{currentTenant.name}</p>
-            <p className="text-xs text-white/50">Select Branch</p>
+        <div className="absolute top-full left-0 mt-2 w-72 glass-light rounded-xl shadow-2xl shadow-black/20 overflow-hidden z-50">
+          <div className="p-3 border-b border-slate-200/50">
+            <p className="text-sm font-semibold text-slate-800">{currentTenant.name}</p>
+            <p className="text-xs text-slate-500">Select Branch</p>
           </div>
           <div className="p-2 max-h-64 overflow-y-auto space-y-1">
             {availableBranches.map((branch) => (
@@ -121,15 +121,15 @@ export function TenantSwitcher() {
                   'w-full text-left px-3 py-2 rounded-lg text-sm transition-colors flex items-center gap-2',
                   currentBranchId === branch.id
                     ? 'bg-primary/80 text-white'
-                    : 'text-white/70 hover:bg-white/10 hover:text-white'
+                    : 'text-slate-700 hover:bg-slate-100/50 hover:text-slate-800'
                 )}
               >
-                <MapPin size={14} className={currentBranchId === branch.id ? 'text-white' : 'text-white/40'} />
+                <MapPin size={14} className={currentBranchId === branch.id ? 'text-white' : 'text-slate-500'} />
                 <div className="flex-1">
                   <span className="block">{branch.name}</span>
-                  <span className="text-xs text-white/40">{branch.businessLineName}</span>
+                  <span className="text-xs text-slate-500">{branch.businessLineName}</span>
                 </div>
-                <span className="text-xs px-1.5 py-0.5 rounded bg-white/10 text-white/60 capitalize">
+                <span className="text-xs px-1.5 py-0.5 rounded bg-slate-200/50 text-slate-600 capitalize">
                   {branch.type}
                 </span>
               </button>

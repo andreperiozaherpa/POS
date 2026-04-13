@@ -31,7 +31,7 @@ export function PermissionButton({
       return (
         <button
           disabled
-          className="inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white/30 cursor-not-allowed"
+          className="inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-slate-300 bg-slate-100 cursor-not-allowed"
           {...props}
         >
           <Lock size={14} />

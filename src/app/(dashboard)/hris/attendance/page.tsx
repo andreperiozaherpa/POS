@@ -96,7 +96,7 @@ export default function AttendancePage() {
   if (!currentTenant) {
     return (
       <div className="flex items-center justify-center h-full">
-        <p className="text-white/50">No tenant selected</p>
+        <p className="text-slate-500">No tenant selected</p>
       </div>
     );
   }
@@ -106,8 +106,8 @@ export default function AttendancePage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Log Kehadiran</h1>
-          <p className="text-sm text-white/50">
+          <h1 className="text-2xl font-bold text-slate-800">Log Kehadiran</h1>
+          <p className="text-sm text-slate-500">
             Kelola log kehadiran karyawan {currentTenant.name}
           </p>
         </div>
@@ -119,14 +119,14 @@ export default function AttendancePage() {
       {/* Month Filter */}
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-2">
-          <Calendar size={16} className="text-white/50" />
-          <label className="text-sm text-white/50">Bulan:</label>
+          <Calendar size={16} className="text-slate-500" />
+          <label className="text-sm text-slate-500">Bulan:</label>
         </div>
         <input
           type="month"
           value={selectedMonth}
           onChange={(e) => setSelectedMonth(e.target.value)}
-          className="glass rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
+          className="glass rounded-lg px-4 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary/50"
         />
       </div>
 
@@ -137,8 +137,8 @@ export default function AttendancePage() {
             <CheckCircle size={18} className="text-green-400" />
           </div>
           <div>
-            <p className="text-xl font-bold text-white">{presentCount}</p>
-            <p className="text-xs text-white/50">Hadir</p>
+            <p className="text-xl font-bold text-slate-800">{presentCount}</p>
+            <p className="text-xs text-slate-500">Hadir</p>
           </div>
         </GlassCard>
 
@@ -147,8 +147,8 @@ export default function AttendancePage() {
             <Clock size={18} className="text-orange-400" />
           </div>
           <div>
-            <p className="text-xl font-bold text-white">{lateCount}</p>
-            <p className="text-xs text-white/50">Terlambat</p>
+            <p className="text-xl font-bold text-slate-800">{lateCount}</p>
+            <p className="text-xs text-slate-500">Terlambat</p>
           </div>
         </GlassCard>
 
@@ -157,8 +157,8 @@ export default function AttendancePage() {
             <XCircle size={18} className="text-red-400" />
           </div>
           <div>
-            <p className="text-xl font-bold text-white">{absentCount}</p>
-            <p className="text-xs text-white/50">Absen</p>
+            <p className="text-xl font-bold text-slate-800">{absentCount}</p>
+            <p className="text-xs text-slate-500">Absen</p>
           </div>
         </GlassCard>
 
@@ -167,8 +167,8 @@ export default function AttendancePage() {
             <AlertCircle size={18} className="text-blue-400" />
           </div>
           <div>
-            <p className="text-xl font-bold text-white">{permissionCount}</p>
-            <p className="text-xs text-white/50">Izin</p>
+            <p className="text-xl font-bold text-slate-800">{permissionCount}</p>
+            <p className="text-xs text-slate-500">Izin</p>
           </div>
         </GlassCard>
 
@@ -177,8 +177,8 @@ export default function AttendancePage() {
             <Users size={18} className="text-purple-400" />
           </div>
           <div>
-            <p className="text-xl font-bold text-white">{totalCount}</p>
-            <p className="text-xs text-white/50">Total</p>
+            <p className="text-xl font-bold text-slate-800">{totalCount}</p>
+            <p className="text-xs text-slate-500">Total</p>
           </div>
         </GlassCard>
 
@@ -187,8 +187,8 @@ export default function AttendancePage() {
             <UserCheck size={18} className="text-primary" />
           </div>
           <div>
-            <p className="text-xl font-bold text-white">{attendanceRate}%</p>
-            <p className="text-xs text-white/50">Rate</p>
+            <p className="text-xl font-bold text-slate-800">{attendanceRate}%</p>
+            <p className="text-xs text-slate-500">Rate</p>
           </div>
         </GlassCard>
       </div>
@@ -198,17 +198,17 @@ export default function AttendancePage() {
           <table className="w-full">
             <thead>
               <tr className="border-b border-white/10">
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Tanggal</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Karyawan</th>
-                <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-white/60">Clock In</th>
-                <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-white/60">Clock Out</th>
-                <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-white/60">Status</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Tanggal</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Karyawan</th>
+                <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-slate-500">Clock In</th>
+                <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-slate-500">Clock Out</th>
+                <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-slate-500">Status</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
               {sorted.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-4 py-8 text-center text-white/40">
+                  <td colSpan={5} className="px-4 py-8 text-center text-slate-400">
                     Tidak ada data kehadiran untuk bulan ini
                   </td>
                 </tr>
@@ -217,10 +217,10 @@ export default function AttendancePage() {
                   const StatusIcon = statusIcons[att.status];
                   return (
                     <tr key={att.id} className="hover:bg-white/5 transition-colors">
-                      <td className="px-4 py-3 text-sm text-white/60">{att.date}</td>
-                      <td className="px-4 py-3 text-sm text-white font-medium">{getEmployeeName(att.employeeId)}</td>
-                      <td className="px-4 py-3 text-sm text-white/70 text-center font-mono">{att.clockIn || '-'}</td>
-                      <td className="px-4 py-3 text-sm text-white/70 text-center font-mono">{att.clockOut || '-'}</td>
+                      <td className="px-4 py-3 text-sm text-slate-500">{att.date}</td>
+                      <td className="px-4 py-3 text-sm text-slate-800 font-medium">{getEmployeeName(att.employeeId)}</td>
+                      <td className="px-4 py-3 text-sm text-slate-600 text-center font-mono">{att.clockIn || '-'}</td>
+                      <td className="px-4 py-3 text-sm text-slate-600 text-center font-mono">{att.clockOut || '-'}</td>
                       <td className="px-4 py-3 text-center">
                         <div className="flex items-center justify-center gap-1">
                           <StatusIcon size={14} className={`text-${statusColors[att.status] === 'success' ? 'green' : statusColors[att.status] === 'error' ? 'red' : statusColors[att.status] === 'warning' ? 'orange' : 'blue'}-400`} />
@@ -239,8 +239,8 @@ export default function AttendancePage() {
       <GlassModal isOpen={showAdd} onClose={() => setShowAdd(false)} title="Catat Kehadiran">
         <div className="space-y-4">
           <div className="glass rounded-lg p-3 mb-4">
-            <p className="text-sm text-white/50">Tenant</p>
-            <p className="text-white font-medium">{currentTenant.name}</p>
+            <p className="text-sm text-slate-500">Tenant</p>
+            <p className="text-slate-800 font-medium">{currentTenant.name}</p>
           </div>
 
           <GlassSelect 

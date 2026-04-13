@@ -69,9 +69,9 @@ export default function InventoryPage() {
     {
       key: 'actions', header: '', render: (p: Product) => (
         <div className="flex gap-1">
-          <button onClick={(e) => { e.stopPropagation(); setSelectedProduct(p); }} className="p-1.5 rounded-lg hover:bg-white/10 text-white/40 hover:text-white"><Eye size={14} /></button>
+          <button onClick={(e) => { e.stopPropagation(); setSelectedProduct(p); }} className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-slate-800"><Eye size={14} /></button>
           {canUpdate && (
-            <button onClick={(e) => { e.stopPropagation(); setEditingStock({ id: p.id, stock: p.currentStock }); }} className="p-1.5 rounded-lg hover:bg-white/10 text-white/40 hover:text-white"><Edit3 size={14} /></button>
+            <button onClick={(e) => { e.stopPropagation(); setEditingStock({ id: p.id, stock: p.currentStock }); }} className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-slate-800"><Edit3 size={14} /></button>
           )}
         </div>
       ),
@@ -82,8 +82,8 @@ export default function InventoryPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Inventory</h1>
-          <p className="text-sm text-white/50">Manage products and stock</p>
+          <h1 className="text-2xl font-bold text-slate-800">Inventory</h1>
+          <p className="text-sm text-slate-500">Manage products and stock</p>
         </div>
         <div className="flex items-center gap-2">
           <GlassBadge variant="primary">{filtered.length} products</GlassBadge>
@@ -93,14 +93,14 @@ export default function InventoryPage() {
       {/* Filters */}
       <div className="flex flex-wrap gap-3">
         <div className="relative flex-1 min-w-[200px]">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
-          <input type="text" placeholder="Cari SKU atau nama produk..." value={search} onChange={(e) => setSearch(e.target.value)} className="glass rounded-lg pl-10 pr-4 py-2.5 text-sm text-white placeholder-white/40 w-full focus:outline-none focus:ring-2 focus:ring-primary/50" />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <input type="text" placeholder="Cari SKU atau nama produk..." value={search} onChange={(e) => setSearch(e.target.value)} className="glass rounded-lg pl-10 pr-4 py-2.5 text-sm text-slate-800 placeholder-white/40 w-full focus:outline-none focus:ring-2 focus:ring-primary/50" />
         </div>
-        <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className="glass rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none appearance-none pr-8">
+        <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className="glass rounded-lg px-4 py-2.5 text-sm text-slate-800 focus:outline-none appearance-none pr-8">
           <option value="all" className="bg-slate-800">All Categories</option>
           {PRODUCT_CATEGORIES.map((c) => <option key={c} value={c} className="bg-slate-800">{c}</option>)}
         </select>
-        <select value={supplierFilter} onChange={(e) => setSupplierFilter(e.target.value)} className="glass rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none appearance-none pr-8">
+        <select value={supplierFilter} onChange={(e) => setSupplierFilter(e.target.value)} className="glass rounded-lg px-4 py-2.5 text-sm text-slate-800 focus:outline-none appearance-none pr-8">
           <option value="all" className="bg-slate-800">All Suppliers</option>
           {suppliers.map((s) => <option key={s.id} value={s.id} className="bg-slate-800">{s.name}</option>)}
         </select>
@@ -125,27 +125,27 @@ export default function InventoryPage() {
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-3">
-                <div><p className="text-xs text-white/50">SKU</p><p className="text-sm text-white font-medium">{selectedProduct.sku}</p></div>
-                <div><p className="text-xs text-white/50">Nama Produk</p><p className="text-sm text-white font-medium">{selectedProduct.name}</p></div>
-                <div><p className="text-xs text-white/50">Kategori</p><GlassBadge>{selectedProduct.category}</GlassBadge></div>
-                <div><p className="text-xs text-white/50">Unit</p><p className="text-sm text-white">{selectedProduct.unit}</p></div>
+                <div><p className="text-xs text-slate-500">SKU</p><p className="text-sm text-slate-800 font-medium">{selectedProduct.sku}</p></div>
+                <div><p className="text-xs text-slate-500">Nama Produk</p><p className="text-sm text-slate-800 font-medium">{selectedProduct.name}</p></div>
+                <div><p className="text-xs text-slate-500">Kategori</p><GlassBadge>{selectedProduct.category}</GlassBadge></div>
+                <div><p className="text-xs text-slate-500">Unit</p><p className="text-sm text-slate-800">{selectedProduct.unit}</p></div>
               </div>
               <div className="space-y-3">
-                <div><p className="text-xs text-white/50">Harga Beli</p><p className="text-sm text-white">{formatCurrency(selectedProduct.costPrice)}</p></div>
-                <div><p className="text-xs text-white/50">Harga Jual</p><p className="text-sm text-white font-bold">{formatCurrency(selectedProduct.sellPrice)}</p></div>
-                <div><p className="text-xs text-white/50">Stok Saat Ini</p><p className={`text-sm font-bold ${selectedProduct.currentStock <= selectedProduct.minStock ? 'text-red-400' : 'text-green-400'}`}>{selectedProduct.currentStock}</p></div>
-                <div><p className="text-xs text-white/50">Min Stok</p><p className="text-sm text-white">{selectedProduct.minStock}</p></div>
+                <div><p className="text-xs text-slate-500">Harga Beli</p><p className="text-sm text-slate-800">{formatCurrency(selectedProduct.costPrice)}</p></div>
+                <div><p className="text-xs text-slate-500">Harga Jual</p><p className="text-sm text-slate-800 font-bold">{formatCurrency(selectedProduct.sellPrice)}</p></div>
+                <div><p className="text-xs text-slate-500">Stok Saat Ini</p><p className={`text-sm font-bold ${selectedProduct.currentStock <= selectedProduct.minStock ? 'text-red-400' : 'text-green-400'}`}>{selectedProduct.currentStock}</p></div>
+                <div><p className="text-xs text-slate-500">Min Stok</p><p className="text-sm text-slate-800">{selectedProduct.minStock}</p></div>
               </div>
             </div>
             <div className="glass rounded-lg p-4">
-              <h3 className="text-sm font-semibold text-white mb-2">Supplier Info</h3>
-              <p className="text-sm text-white/70">{getSupplierName(selectedProduct.supplierId)}</p>
-              <p className="text-xs text-white/50">Origin: {getSupplierOrigin(selectedProduct.supplierId)}</p>
+              <h3 className="text-sm font-semibold text-slate-800 mb-2">Supplier Info</h3>
+              <p className="text-sm text-slate-800/70">{getSupplierName(selectedProduct.supplierId)}</p>
+              <p className="text-xs text-slate-500">Origin: {getSupplierOrigin(selectedProduct.supplierId)}</p>
             </div>
             {selectedProduct.expiryDate && (
               <div className="glass rounded-lg p-4">
-                <p className="text-xs text-white/50">Expiry Date</p>
-                <p className="text-sm text-white">{selectedProduct.expiryDate}</p>
+                <p className="text-xs text-slate-500">Expiry Date</p>
+                <p className="text-sm text-slate-800">{selectedProduct.expiryDate}</p>
               </div>
             )}
           </div>

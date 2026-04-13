@@ -97,7 +97,7 @@ export default function ShiftsPage() {
   if (!currentTenant) {
     return (
       <div className="flex items-center justify-center h-full">
-        <p className="text-white/50">No tenant selected</p>
+        <p className="text-slate-500">No tenant selected</p>
       </div>
     );
   }
@@ -107,8 +107,8 @@ export default function ShiftsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Jadwal Shift</h1>
-          <p className="text-sm text-white/50">
+          <h1 className="text-2xl font-bold text-slate-800">Jadwal Shift</h1>
+          <p className="text-sm text-slate-500">
             Kelola jadwal shift karyawan {currentTenant.name}
           </p>
         </div>
@@ -124,8 +124,8 @@ export default function ShiftsPage() {
             <CalendarDays size={20} className="text-blue-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Total Hari</p>
-            <p className="text-xl font-bold text-white">{Object.keys(shiftsByDate).length}</p>
+            <p className="text-xs text-slate-500">Total Hari</p>
+            <p className="text-xl font-bold text-slate-800">{Object.keys(shiftsByDate).length}</p>
           </div>
         </GlassCard>
 
@@ -134,8 +134,8 @@ export default function ShiftsPage() {
             <Clock size={20} className="text-green-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Shift Hari Ini</p>
-            <p className="text-xl font-bold text-white">{todayShifts.length}</p>
+            <p className="text-xs text-slate-500">Shift Hari Ini</p>
+            <p className="text-xl font-bold text-slate-800">{todayShifts.length}</p>
           </div>
         </GlassCard>
 
@@ -144,8 +144,8 @@ export default function ShiftsPage() {
             <Users size={20} className="text-purple-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Total Shift</p>
-            <p className="text-xl font-bold text-white">{shifts.length}</p>
+            <p className="text-xs text-slate-500">Total Shift</p>
+            <p className="text-xl font-bold text-slate-800">{shifts.length}</p>
           </div>
         </GlassCard>
 
@@ -154,8 +154,8 @@ export default function ShiftsPage() {
             <Calendar size={20} className="text-orange-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Mendatang</p>
-            <p className="text-xl font-bold text-white">{upcomingShifts}</p>
+            <p className="text-xs text-slate-500">Mendatang</p>
+            <p className="text-xl font-bold text-slate-800">{upcomingShifts}</p>
           </div>
         </GlassCard>
       </div>
@@ -172,18 +172,18 @@ export default function ShiftsPage() {
       {/* Date Filter */}
       <div className="flex items-center gap-3">
         <div className="flex-1">
-          <label className="text-sm text-white/50 mb-1 block">Filter Tanggal</label>
+          <label className="text-sm text-slate-500 mb-1 block">Filter Tanggal</label>
           <input
             type="date"
             value={selectedDate}
             onChange={(e) => setSelectedDate(e.target.value)}
-            className="glass rounded-lg px-4 py-2 text-sm text-white w-full focus:outline-none focus:ring-2 focus:ring-primary/50"
+            className="glass rounded-lg px-4 py-2 text-sm text-slate-800 w-full focus:outline-none focus:ring-2 focus:ring-primary/50"
           />
         </div>
         {selectedDate && (
           <button
             onClick={() => setSelectedDate('')}
-            className="mt-6 px-3 py-2 rounded-lg text-sm text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+            className="mt-6 px-3 py-2 rounded-lg text-sm text-slate-500 hover:text-slate-800 hover:bg-white/10 transition-colors"
           >
             Reset Filter
           </button>
@@ -193,7 +193,7 @@ export default function ShiftsPage() {
       {/* Shifts by Date */}
       {Object.keys(filteredShiftsByDate).length === 0 ? (
         <GlassCard>
-          <p className="text-center text-white/50 py-8">
+          <p className="text-center text-slate-500 py-8">
             {selectedDate 
               ? 'Tidak ada shift pada tanggal ini' 
               : 'Belum ada jadwal shift'}
@@ -203,8 +203,8 @@ export default function ShiftsPage() {
         Object.entries(filteredShiftsByDate).map(([date, dayShifts]) => (
           <GlassCard key={date}>
             <div className="flex items-center gap-2 mb-3">
-              <CalendarDays size={16} className="text-white/40" />
-              <h3 className="text-sm font-semibold text-white">
+              <CalendarDays size={16} className="text-slate-400" />
+              <h3 className="text-sm font-semibold text-slate-800">
                 {new Date(date).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
               </h3>
               <GlassBadge>{dayShifts.length} shift</GlassBadge>
@@ -219,8 +219,8 @@ export default function ShiftsPage() {
                     {SHIFT_TYPES[shift.type].label}
                   </div>
                   <div>
-                    <p className="text-sm text-white font-medium">{getEmployeeName(shift.employeeId)}</p>
-                    <p className="text-xs text-white/40">{shift.startTime} - {shift.endTime}</p>
+                    <p className="text-sm text-slate-800 font-medium">{getEmployeeName(shift.employeeId)}</p>
+                    <p className="text-xs text-slate-400">{shift.startTime} - {shift.endTime}</p>
                   </div>
                 </div>
               ))}
@@ -233,8 +233,8 @@ export default function ShiftsPage() {
       <GlassModal isOpen={showAdd} onClose={() => setShowAdd(false)} title="Tambah Shift">
         <div className="space-y-4">
           <div className="glass rounded-lg p-3 mb-4">
-            <p className="text-sm text-white/50">Tenant</p>
-            <p className="text-white font-medium">{currentTenant.name}</p>
+            <p className="text-sm text-slate-500">Tenant</p>
+            <p className="text-slate-800 font-medium">{currentTenant.name}</p>
           </div>
 
           <GlassSelect 

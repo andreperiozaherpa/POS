@@ -42,19 +42,19 @@ export function MemberLookup() {
 
   if (selectedMember) {
     return (
-      <div className="glass rounded-lg p-3 flex items-center gap-3">
-        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-secondary to-accent flex items-center justify-center shrink-0">
+      <div className="glass rounded-xl p-3 flex items-center gap-3">
+        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center shrink-0">
           <User size={14} className="text-white" />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <p className="text-sm font-medium text-white truncate">{selectedMember.name}</p>
+            <p className="text-sm font-medium text-slate-800 truncate">{selectedMember.name}</p>
             <GlassBadge variant={tierColors[selectedMember.tier]} size="sm">
               {selectedMember.tier}
             </GlassBadge>
           </div>
-          <div className="flex items-center gap-2 text-xs text-white/50">
-            <Star size={10} className="text-yellow-400" />
+          <div className="flex items-center gap-2 text-xs text-slate-500">
+            <Star size={10} className="text-yellow-500" />
             <span>{selectedMember.points} poin</span>
             <span>&middot;</span>
             <span>{selectedMember.phone}</span>
@@ -62,7 +62,7 @@ export function MemberLookup() {
         </div>
         <button
           onClick={clearMember}
-          className="p-1.5 rounded-lg hover:bg-white/10 text-white/40 hover:text-white transition-colors"
+          className="p-1.5 rounded-lg hover:bg-white/20 text-slate-500 hover:text-slate-700 transition-colors"
         >
           <X size={16} />
         </button>
@@ -72,13 +72,13 @@ export function MemberLookup() {
 
   return (
     <div className="relative">
-      <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
+      <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
       <input
         type="text"
         value={query}
         onChange={(e) => handleSearch(e.target.value)}
         placeholder="Cari member (HP/Email/Nama)..."
-        className="glass rounded-lg pl-10 pr-4 py-2.5 text-sm text-white placeholder-white/40 w-full focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+        className="glass rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 w-full focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
       />
     </div>
   );

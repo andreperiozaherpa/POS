@@ -13,16 +13,16 @@ interface GlassCardProps {
 
 export function GlassCard({ children, className, variant = 'default', hover = false, onClick }: GlassCardProps) {
   const variants = {
-    default: 'glass',
-    light: 'glass-light',
-    dark: 'glass-dark',
+    default: 'glass rounded-2xl',
+    light: 'glass-light rounded-2xl',
+    dark: 'glass-dark rounded-2xl',
   };
 
   return (
     <div
       className={cn(
         variants[variant],
-        'rounded-xl p-6',
+        'p-6',
         hover && 'glass-hover cursor-pointer transition-all duration-200',
         onClick && 'cursor-pointer',
         className

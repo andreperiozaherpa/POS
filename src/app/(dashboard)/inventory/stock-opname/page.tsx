@@ -69,8 +69,8 @@ export default function StockOpnamePage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Stock Opname</h1>
-          <p className="text-sm text-white/50">Bandingkan stok sistem dengan stok fisik</p>
+          <h1 className="text-2xl font-bold text-slate-800">Stock Opname</h1>
+          <p className="text-sm text-slate-500">Bandingkan stok sistem dengan stok fisik</p>
         </div>
         <div className="flex gap-2">
           {!submitted ? (
@@ -104,34 +104,34 @@ export default function StockOpnamePage() {
           <table className="w-full">
             <thead>
               <tr className="border-b border-white/10">
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-white/60">SKU</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-white/60">Produk</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-white/60">Supplier</th>
-                <th className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wider text-white/60">Stok Sistem</th>
-                <th className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wider text-white/60">Stok Fisik</th>
-                <th className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wider text-white/60">Selisih</th>
-                <th className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wider text-white/60">Status</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">SKU</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Produk</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Supplier</th>
+                <th className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wider text-slate-500">Stok Sistem</th>
+                <th className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wider text-slate-500">Stok Fisik</th>
+                <th className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wider text-slate-500">Selisih</th>
+                <th className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wider text-slate-500">Status</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
               {filteredItems.map((item) => (
                 <tr key={item.product.id} className="hover:bg-white/5 transition-colors">
-                  <td className="px-4 py-3 text-sm text-white/60">{item.product.sku}</td>
-                  <td className="px-4 py-3 text-sm text-white font-medium">{item.product.name}</td>
-                  <td className="px-4 py-3 text-sm text-white/60">{getSupplierName(item.product.supplierId)}</td>
-                  <td className="px-4 py-3 text-sm text-white text-center font-mono">{item.product.currentStock}</td>
+                  <td className="px-4 py-3 text-sm text-slate-500">{item.product.sku}</td>
+                  <td className="px-4 py-3 text-sm text-slate-800 font-medium">{item.product.name}</td>
+                  <td className="px-4 py-3 text-sm text-slate-500">{getSupplierName(item.product.supplierId)}</td>
+                  <td className="px-4 py-3 text-sm text-slate-800 text-center font-mono">{item.product.currentStock}</td>
                   <td className="px-4 py-3 text-center">
                     <input
                       type="number"
                       value={item.physicalStock ?? ''}
                       onChange={(e) => updatePhysicalStock(item.product.id, e.target.value ? Number(e.target.value) : null)}
                       disabled={submitted}
-                      className="w-20 glass rounded-md px-3 py-1.5 text-sm text-white text-center focus:outline-none focus:ring-1 focus:ring-primary/50 disabled:opacity-50"
+                      className="w-20 glass rounded-md px-3 py-1.5 text-sm text-slate-800 text-center focus:outline-none focus:ring-1 focus:ring-primary/50 disabled:opacity-50"
                       placeholder="-"
                     />
                   </td>
                   <td className={`px-4 py-3 text-sm text-center font-mono font-bold ${
-                    item.physicalStock === null ? 'text-white/30' : item.difference === 0 ? 'text-green-400' : 'text-red-400'
+                    item.physicalStock === null ? 'text-slate-300' : item.difference === 0 ? 'text-green-400' : 'text-red-400'
                   }`}>
                     {item.physicalStock !== null ? (item.difference > 0 ? `+${item.difference}` : item.difference) : '-'}
                   </td>

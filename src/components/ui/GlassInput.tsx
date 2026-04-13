@@ -13,20 +13,20 @@ export const GlassInput = forwardRef<HTMLInputElement, GlassInputProps>(
     return (
       <div className="flex flex-col gap-1.5">
         {label && (
-          <label className="text-sm font-medium text-white/70">{label}</label>
+          <label className="text-sm font-medium text-slate-700">{label}</label>
         )}
         <input
           ref={ref}
           className={cn(
-            'glass rounded-lg px-4 py-2.5 text-sm text-white placeholder-white/40',
+            'glass rounded-xl px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400',
             'focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-white/30',
             'transition-all duration-200',
-            error && 'ring-2 ring-error/50 border-error/30',
+            error && 'ring-2 ring-red-400/50 border-red-400/30',
             className
           )}
           {...props}
         />
-        {error && <span className="text-xs text-error">{error}</span>}
+        {error && <span className="text-xs text-red-500">{error}</span>}
       </div>
     );
   }

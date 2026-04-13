@@ -46,8 +46,8 @@ export default function BOMPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Bill of Materials</h1>
-          <p className="text-sm text-white/50">Manage BOM untuk produksi</p>
+          <h1 className="text-2xl font-bold text-slate-800">Bill of Materials</h1>
+          <p className="text-sm text-slate-500">Manage BOM untuk produksi</p>
         </div>
         <GlassButton variant="primary" onClick={() => setShowAdd(true)}>
           <Plus size={16} /> Add BOM
@@ -63,26 +63,26 @@ export default function BOMPage() {
                   <FileText size={20} className="text-blue-400" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-white">{bom.name}</h3>
-                  <p className="text-xs text-white/40">Product: {getProductName(bom.productId)}</p>
+                  <h3 className="text-sm font-semibold text-slate-800">{bom.name}</h3>
+                  <p className="text-xs text-slate-400">Product: {getProductName(bom.productId)}</p>
                 </div>
               </div>
               <div className="flex gap-1">
-                <button onClick={() => setSelectedBom(bom)} className="p-1.5 rounded-lg hover:bg-white/10 text-white/40 hover:text-white"><Eye size={14} /></button>
-                <button onClick={() => handleDelete(bom)} className="p-1.5 rounded-lg hover:bg-red-500/10 text-white/40 hover:text-red-400"><Trash2 size={14} /></button>
+                <button onClick={() => setSelectedBom(bom)} className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-slate-800"><Eye size={14} /></button>
+                <button onClick={() => handleDelete(bom)} className="p-1.5 rounded-lg hover:bg-red-500/10 text-slate-400 hover:text-red-400"><Trash2 size={14} /></button>
               </div>
             </div>
             <div className="space-y-1">
               {bom.materials.map((mat) => (
                 <div key={mat.materialId} className="flex justify-between text-sm">
-                  <span className="text-white/60">{mat.materialName}</span>
-                  <span className="text-white/80">{mat.quantity} {mat.unit}</span>
+                  <span className="text-slate-500">{mat.materialName}</span>
+                  <span className="text-slate-600">{mat.quantity} {mat.unit}</span>
                 </div>
               ))}
             </div>
             <div className="pt-2 border-t border-white/10">
               <div className="flex justify-between text-sm">
-                <span className="text-white/50">Estimated Cost</span>
+                <span className="text-slate-500">Estimated Cost</span>
                 <span className="font-bold text-accent">{formatCurrency(estimateCost(bom))}/unit</span>
               </div>
             </div>
@@ -95,17 +95,17 @@ export default function BOMPage() {
         {selectedBom && (
           <div className="space-y-4">
             <div>
-              <p className="text-xs text-white/50">Produk Jadi</p>
-              <p className="text-lg font-semibold text-white">{getProductName(selectedBom.productId)}</p>
+              <p className="text-xs text-slate-500">Produk Jadi</p>
+              <p className="text-lg font-semibold text-slate-800">{getProductName(selectedBom.productId)}</p>
             </div>
             <div className="glass rounded-lg overflow-hidden">
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-white/10">
-                    <th className="px-4 py-2 text-left text-xs text-white/50">Bahan</th>
-                    <th className="px-4 py-2 text-right text-xs text-white/50">Qty</th>
-                    <th className="px-4 py-2 text-right text-xs text-white/50">Unit</th>
-                    <th className="px-4 py-2 text-right text-xs text-white/50">Cost</th>
+                    <th className="px-4 py-2 text-left text-xs text-slate-500">Bahan</th>
+                    <th className="px-4 py-2 text-right text-xs text-slate-500">Qty</th>
+                    <th className="px-4 py-2 text-right text-xs text-slate-500">Unit</th>
+                    <th className="px-4 py-2 text-right text-xs text-slate-500">Cost</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/5">
@@ -113,17 +113,17 @@ export default function BOMPage() {
                     const material = products.find((p) => p.id === mat.materialId);
                     return (
                       <tr key={mat.materialId}>
-                        <td className="px-4 py-2 text-sm text-white">{mat.materialName}</td>
-                        <td className="px-4 py-2 text-sm text-white text-right">{mat.quantity}</td>
-                        <td className="px-4 py-2 text-sm text-white/60 text-right">{mat.unit}</td>
-                        <td className="px-4 py-2 text-sm text-white text-right">{formatCurrency((material?.costPrice || 0) * mat.quantity)}</td>
+                        <td className="px-4 py-2 text-sm text-slate-800">{mat.materialName}</td>
+                        <td className="px-4 py-2 text-sm text-slate-800 text-right">{mat.quantity}</td>
+                        <td className="px-4 py-2 text-sm text-slate-500 text-right">{mat.unit}</td>
+                        <td className="px-4 py-2 text-sm text-slate-800 text-right">{formatCurrency((material?.costPrice || 0) * mat.quantity)}</td>
                       </tr>
                     );
                   })}
                 </tbody>
                 <tfoot>
                   <tr className="border-t border-white/10">
-                    <td colSpan={3} className="px-4 py-2 text-sm font-semibold text-white">Total Cost</td>
+                    <td colSpan={3} className="px-4 py-2 text-sm font-semibold text-slate-800">Total Cost</td>
                     <td className="px-4 py-2 text-sm font-bold text-accent text-right">{formatCurrency(estimateCost(selectedBom))}</td>
                   </tr>
                 </tfoot>

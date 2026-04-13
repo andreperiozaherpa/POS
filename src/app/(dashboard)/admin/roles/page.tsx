@@ -15,7 +15,7 @@ import { generateId } from '@/lib/utils';
 import { KeyRound, Plus, Edit3, Check, X, Shield, Users, Trash2 } from 'lucide-react';
 import type { TenantRole, Permission, Action } from '@/types';
 
-const resources = ['dashboard', 'pos', 'inventory', 'mrp', 'finance', 'hris', 'admin', 'audit'] as const;
+const resources = ['dashboard', 'pos', 'inventory', 'mrp', 'finance', 'hris', 'reports', 'admin', 'audit'] as const;
 const actions: Action[] = ['create', 'read', 'update', 'delete', 'approve'];
 
 export default function RolesPage() {
@@ -164,7 +164,7 @@ export default function RolesPage() {
   if (!currentTenant) {
     return (
       <div className="flex items-center justify-center h-full">
-        <p className="text-white/50">No tenant selected</p>
+        <p className="text-slate-500">No tenant selected</p>
       </div>
     );
   }
@@ -174,8 +174,8 @@ export default function RolesPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Roles & Permissions</h1>
-          <p className="text-sm text-white/50">
+          <h1 className="text-2xl font-bold text-slate-800">Roles & Permissions</h1>
+          <p className="text-sm text-slate-500">
             Manage roles for {currentTenant.name}
           </p>
         </div>
@@ -184,7 +184,7 @@ export default function RolesPage() {
             <button
               onClick={() => setViewMode('grid')}
               className={`px-3 py-1.5 rounded text-sm transition-colors ${
-                viewMode === 'grid' ? 'bg-white/10 text-white' : 'text-white/50'
+                viewMode === 'grid' ? 'bg-white/10 text-slate-800' : 'text-slate-500'
               }`}
             >
               Cards
@@ -192,7 +192,7 @@ export default function RolesPage() {
             <button
               onClick={() => setViewMode('matrix')}
               className={`px-3 py-1.5 rounded text-sm transition-colors ${
-                viewMode === 'matrix' ? 'bg-white/10 text-white' : 'text-white/50'
+                viewMode === 'matrix' ? 'bg-white/10 text-slate-800' : 'text-slate-500'
               }`}
             >
               Matrix
@@ -216,8 +216,8 @@ export default function RolesPage() {
             <Shield size={20} className="text-blue-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Total Roles</p>
-            <p className="text-xl font-bold text-white">{tenantRoles.length}</p>
+            <p className="text-xs text-slate-500">Total Roles</p>
+            <p className="text-xl font-bold text-slate-800">{tenantRoles.length}</p>
           </div>
         </GlassCard>
 
@@ -226,8 +226,8 @@ export default function RolesPage() {
             <KeyRound size={20} className="text-green-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Custom Roles</p>
-            <p className="text-xl font-bold text-white">
+            <p className="text-xs text-slate-500">Custom Roles</p>
+            <p className="text-xl font-bold text-slate-800">
               {tenantRoles.filter(r => !r.isDefault).length}
             </p>
           </div>
@@ -238,8 +238,8 @@ export default function RolesPage() {
             <Users size={20} className="text-purple-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Default Roles</p>
-            <p className="text-xl font-bold text-white">
+            <p className="text-xs text-slate-500">Default Roles</p>
+            <p className="text-xl font-bold text-slate-800">
               {tenantRoles.filter(r => r.isDefault).length}
             </p>
           </div>
@@ -257,9 +257,9 @@ export default function RolesPage() {
                     <KeyRound size={18} className="text-green-400" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-white">{role.name}</h3>
+                    <h3 className="text-sm font-semibold text-slate-800">{role.name}</h3>
                     {role.isDefault && (
-                      <span className="text-xs text-white/40">Default Role</span>
+                      <span className="text-xs text-slate-400">Default Role</span>
                     )}
                   </div>
                 </div>
@@ -267,7 +267,7 @@ export default function RolesPage() {
                   {canUpdate && (
                     <button
                       onClick={() => openEditModal(role)}
-                      className="p-1.5 rounded-lg hover:bg-white/10 text-white/40 hover:text-white"
+                      className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-slate-800"
                       title="Edit"
                     >
                       <Edit3 size={14} />
@@ -276,7 +276,7 @@ export default function RolesPage() {
                   {canDelete && !role.isDefault && (
                     <button
                       onClick={() => handleDelete(role)}
-                      className="p-1.5 rounded-lg hover:bg-red-500/10 text-white/40 hover:text-red-400"
+                      className="p-1.5 rounded-lg hover:bg-red-500/10 text-slate-400 hover:text-red-400"
                       title="Delete"
                     >
                       <Trash2 size={14} />
@@ -286,10 +286,10 @@ export default function RolesPage() {
               </div>
               
               {role.description && (
-                <p className="text-sm text-white/50 mb-3">{role.description}</p>
+                <p className="text-sm text-slate-500 mb-3">{role.description}</p>
               )}
 
-              <div className="flex items-center justify-between text-xs text-white/40 mb-2">
+              <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
                 <span>{getPermissionCount(role)} permissions</span>
                 <span>{role.permissions.length} resources</span>
               </div>
@@ -297,21 +297,21 @@ export default function RolesPage() {
               <div className="space-y-1 max-h-32 overflow-y-auto">
                 {role.permissions.slice(0, 4).map((perm) => (
                   <div key={perm.resource} className="flex items-center justify-between text-xs">
-                    <span className="text-white/60 capitalize">{perm.resource}</span>
+                    <span className="text-slate-500 capitalize">{perm.resource}</span>
                     <div className="flex gap-0.5">
                       {perm.actions.slice(0, 3).map((a) => (
-                        <span key={a} className="text-[10px] px-1 py-0.5 rounded bg-white/10 text-white/70">
+                        <span key={a} className="text-[10px] px-1 py-0.5 rounded bg-white/10 text-slate-600">
                           {a[0].toUpperCase()}
                         </span>
                       ))}
                       {perm.actions.length > 3 && (
-                        <span className="text-[10px] px-1 py-0.5 text-white/40">+{perm.actions.length - 3}</span>
+                        <span className="text-[10px] px-1 py-0.5 text-slate-400">+{perm.actions.length - 3}</span>
                       )}
                     </div>
                   </div>
                 ))}
                 {role.permissions.length > 4 && (
-                  <p className="text-xs text-white/40 text-center">
+                  <p className="text-xs text-slate-400 text-center">
                     +{role.permissions.length - 4} more resources
                   </p>
                 )}
@@ -328,9 +328,9 @@ export default function RolesPage() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-white/10">
-                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Resource</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Resource</th>
                   {tenantRoles.map((role) => (
-                    <th key={role.id} className="px-4 py-3 text-center text-xs font-semibold uppercase text-white/60">
+                    <th key={role.id} className="px-4 py-3 text-center text-xs font-semibold uppercase text-slate-500">
                       {role.name}
                     </th>
                   ))}
@@ -339,7 +339,7 @@ export default function RolesPage() {
               <tbody className="divide-y divide-white/5">
                 {resources.map((resource) => (
                   <tr key={resource} className="hover:bg-white/5 transition-colors">
-                    <td className="px-4 py-3 text-sm text-white font-medium capitalize">{resource}</td>
+                    <td className="px-4 py-3 text-sm text-slate-800 font-medium capitalize">{resource}</td>
                     {tenantRoles.map((role) => {
                       const perm = role.permissions.find((p) => p.resource === resource);
                       return (
@@ -353,7 +353,7 @@ export default function RolesPage() {
                               ))}
                             </div>
                           ) : (
-                            <X size={16} className="mx-auto text-white/20" />
+                            <X size={16} className="mx-auto text-slate-300" />
                           )}
                         </td>
                       );
@@ -376,8 +376,8 @@ export default function RolesPage() {
         >
           <div className="space-y-6">
             <div className="glass rounded-lg p-3">
-              <p className="text-sm text-white/50">Tenant</p>
-              <p className="text-white font-medium">{currentTenant.name}</p>
+              <p className="text-sm text-slate-500">Tenant</p>
+              <p className="text-slate-800 font-medium">{currentTenant.name}</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -396,14 +396,14 @@ export default function RolesPage() {
             </div>
 
             <div>
-              <h4 className="text-sm font-semibold text-white mb-3">Permissions</h4>
+              <h4 className="text-sm font-semibold text-slate-800 mb-3">Permissions</h4>
               <div className="glass rounded-lg overflow-hidden">
                 <table className="w-full">
                   <thead>
                     <tr className="border-b border-white/10">
-                      <th className="px-4 py-2 text-left text-xs font-medium text-white/50">Resource</th>
+                      <th className="px-4 py-2 text-left text-xs font-medium text-slate-500">Resource</th>
                       {actions.map(action => (
-                        <th key={action} className="px-2 py-2 text-center text-xs font-medium text-white/50 uppercase">
+                        <th key={action} className="px-2 py-2 text-center text-xs font-medium text-slate-500 uppercase">
                           {action.slice(0, 1)}
                         </th>
                       ))}
@@ -412,7 +412,7 @@ export default function RolesPage() {
                   <tbody className="divide-y divide-white/5">
                     {resources.map((resource) => (
                       <tr key={resource} className="hover:bg-white/5">
-                        <td className="px-4 py-2 text-sm text-white capitalize">{resource}</td>
+                        <td className="px-4 py-2 text-sm text-slate-800 capitalize">{resource}</td>
                         {actions.map((action) => (
                           <td key={action} className="px-2 py-2 text-center">
                             <button
@@ -420,7 +420,7 @@ export default function RolesPage() {
                               className={`w-6 h-6 rounded flex items-center justify-center transition-colors ${
                                 hasPermissionAction(resource, action)
                                   ? 'bg-green-500/20 text-green-400 hover:bg-green-500/30'
-                                  : 'bg-white/5 text-white/20 hover:bg-white/10'
+                                  : 'bg-white/5 text-slate-300 hover:bg-white/10'
                               }`}
                             >
                               {hasPermissionAction(resource, action) ? (
@@ -436,7 +436,7 @@ export default function RolesPage() {
                   </tbody>
                 </table>
               </div>
-              <p className="text-xs text-white/40 mt-2">
+              <p className="text-xs text-slate-400 mt-2">
                 Click on the cells to toggle permissions. C = Create, R = Read, U = Update, D = Delete, A = Approve
               </p>
             </div>

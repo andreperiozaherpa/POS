@@ -12,7 +12,7 @@ interface GlassBadgeProps {
 
 export function GlassBadge({ children, variant = 'default', size = 'sm', className }: GlassBadgeProps) {
   const variants = {
-    default: 'bg-white/10 text-white/80 border-white/10',
+    default: 'glass text-slate-600/80 border-white/20',
     primary: 'bg-primary/20 text-blue-300 border-primary/30',
     success: 'bg-success/20 text-green-300 border-success/30',
     warning: 'bg-warning/20 text-orange-300 border-warning/30',

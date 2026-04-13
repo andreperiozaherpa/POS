@@ -35,20 +35,20 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-animated">
-        <div className="animate-pulse text-white/40">Loading...</div>
+      <div className="min-h-screen flex items-center justify-center bg-mesh">
+        <div className="animate-pulse text-slate-400">Loading...</div>
       </div>
     );
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-animated">
-      {/* Floating orbs for depth */}
-      <div className="bg-orbs">
-        <div className="orb orb-1" />
-        <div className="orb orb-2" />
-        <div className="orb orb-3" />
-        <div className="orb orb-4" />
+    <div className="flex h-screen overflow-hidden bg-mesh bg-grain">
+      {/* Animated floating blobs */}
+      <div className="bg-blobs">
+        <div className="blob blob-1" />
+        <div className="blob blob-2" />
+        <div className="blob blob-3" />
+        <div className="blob blob-4" />
       </div>
       
       <Sidebar />

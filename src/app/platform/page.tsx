@@ -27,7 +27,7 @@ export default function PlatformDashboardPage() {
   if (!isAuthenticated || userType !== 'platform' || !platformUser) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-pulse text-white/40">Loading...</div>
+        <div className="animate-pulse text-slate-400">Loading...</div>
       </div>
     );
   }
@@ -44,8 +44,8 @@ export default function PlatformDashboardPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-white">Platform Dashboard</h1>
-          <p className="text-white/50">Welcome, {platformUser.name}</p>
+          <h1 className="text-3xl font-bold text-slate-800">Platform Dashboard</h1>
+          <p className="text-slate-500">Welcome, {platformUser.name}</p>
         </div>
         <GlassBadge variant="primary">Super Admin</GlassBadge>
       </div>
@@ -57,8 +57,8 @@ export default function PlatformDashboardPage() {
             <Building2 size={24} className="text-blue-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Total Tenants</p>
-            <p className="text-2xl font-bold text-white">{stats.totalTenants}</p>
+            <p className="text-xs text-slate-500">Total Tenants</p>
+            <p className="text-2xl font-bold text-slate-800">{stats.totalTenants}</p>
           </div>
         </GlassCard>
 
@@ -67,8 +67,8 @@ export default function PlatformDashboardPage() {
             <Shield size={24} className="text-green-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Active Tenants</p>
-            <p className="text-2xl font-bold text-white">{stats.activeTenants}</p>
+            <p className="text-xs text-slate-500">Active Tenants</p>
+            <p className="text-2xl font-bold text-slate-800">{stats.activeTenants}</p>
           </div>
         </GlassCard>
 
@@ -77,8 +77,8 @@ export default function PlatformDashboardPage() {
             <Users size={24} className="text-purple-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Tenant Users</p>
-            <p className="text-2xl font-bold text-white">{stats.totalTenantUsers}</p>
+            <p className="text-xs text-slate-500">Tenant Users</p>
+            <p className="text-2xl font-bold text-slate-800">{stats.totalTenantUsers}</p>
           </div>
         </GlassCard>
 
@@ -87,8 +87,8 @@ export default function PlatformDashboardPage() {
             <TrendingUp size={24} className="text-orange-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Platform Users</p>
-            <p className="text-2xl font-bold text-white">{stats.totalPlatformUsers}</p>
+            <p className="text-xs text-slate-500">Platform Users</p>
+            <p className="text-2xl font-bold text-slate-800">{stats.totalPlatformUsers}</p>
           </div>
         </GlassCard>
       </div>
@@ -101,8 +101,8 @@ export default function PlatformDashboardPage() {
               <Building2 size={32} className="text-blue-400" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-white">Manage Tenants</h3>
-              <p className="text-sm text-white/50">View and manage all tenants</p>
+              <h3 className="text-lg font-semibold text-slate-800">Manage Tenants</h3>
+              <p className="text-sm text-slate-500">View and manage all tenants</p>
             </div>
           </GlassCard>
         </Link>
@@ -113,8 +113,8 @@ export default function PlatformDashboardPage() {
               <Users size={32} className="text-purple-400" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-white">Platform Users</h3>
-              <p className="text-sm text-white/50">Manage super admin accounts</p>
+              <h3 className="text-lg font-semibold text-slate-800">Platform Users</h3>
+              <p className="text-sm text-slate-500">Manage super admin accounts</p>
             </div>
           </GlassCard>
         </Link>
@@ -125,8 +125,8 @@ export default function PlatformDashboardPage() {
               <Settings size={32} className="text-orange-400" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-white">Settings</h3>
-              <p className="text-sm text-white/50">Global platform configuration</p>
+              <h3 className="text-lg font-semibold text-slate-800">Settings</h3>
+              <p className="text-sm text-slate-500">Global platform configuration</p>
             </div>
           </GlassCard>
         </Link>
@@ -134,24 +134,24 @@ export default function PlatformDashboardPage() {
 
       {/* Tenants List */}
       <GlassCard>
-        <h2 className="text-xl font-semibold text-white mb-4">Active Tenants</h2>
+        <h2 className="text-xl font-semibold text-slate-800 mb-4">Active Tenants</h2>
         <div className="space-y-3">
           {tenants.map((tenant) => (
             <div key={tenant.id} className="glass rounded-lg p-4 flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
-                  <span className="text-lg font-bold text-white">{tenant.code}</span>
+                  <span className="text-lg font-bold text-slate-800">{tenant.code}</span>
                 </div>
                 <div>
-                  <h3 className="font-medium text-white">{tenant.name}</h3>
-                  <p className="text-sm text-white/50">{tenant.type} • {tenant.subscriptionTier} tier</p>
+                  <h3 className="font-medium text-slate-800">{tenant.name}</h3>
+                  <p className="text-sm text-slate-500">{tenant.type} • {tenant.subscriptionTier} tier</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
                 <GlassBadge variant={tenant.status === 'active' ? 'success' : 'warning'}>
                   {tenant.status}
                 </GlassBadge>
-                <span className="text-sm text-white/40">
+                <span className="text-sm text-slate-400">
                   Valid until: {tenant.validUntil}
                 </span>
               </div>

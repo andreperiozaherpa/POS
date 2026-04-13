@@ -14,8 +14,8 @@ export default function TenantsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Tenant Management</h1>
-          <p className="text-sm text-white/50">Company, Business Line & Branch</p>
+          <h1 className="text-2xl font-bold text-slate-800">Tenant Management</h1>
+          <p className="text-sm text-slate-500">Company, Business Line & Branch</p>
         </div>
       </div>
 
@@ -26,8 +26,8 @@ export default function TenantsPage() {
               <Building2 size={24} className="text-purple-400" />
             </div>
             <div>
-              <h2 className="text-lg font-semibold text-white">{company.name}</h2>
-              <p className="text-xs text-white/40">{company.businessLines.length} business lines</p>
+              <h2 className="text-lg font-semibold text-slate-800">{company.name}</h2>
+              <p className="text-xs text-slate-400">{company.businessLines.length} business lines</p>
             </div>
           </div>
 
@@ -35,7 +35,7 @@ export default function TenantsPage() {
             <div key={bl.id} className="ml-4">
               <button
                 onClick={() => setExpanded((prev) => prev.includes(bl.id) ? prev.filter((id) => id !== bl.id) : [...prev, bl.id])}
-                className="flex items-center gap-2 text-sm font-medium text-white/80 hover:text-white mb-2"
+                className="flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-800 mb-2"
               >
                 <ChevronRight size={16} className={`transition-transform ${expanded.includes(bl.id) ? 'rotate-90' : ''}`} />
                 {bl.name}
@@ -47,10 +47,10 @@ export default function TenantsPage() {
                   {bl.branches.map((branch) => (
                     <div key={branch.id} className="glass rounded-lg p-3 flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <MapPin size={16} className="text-white/40" />
+                        <MapPin size={16} className="text-slate-400" />
                         <div>
-                          <p className="text-sm text-white font-medium">{branch.name}</p>
-                          <p className="text-xs text-white/40">{branch.address}</p>
+                          <p className="text-sm text-slate-800 font-medium">{branch.name}</p>
+                          <p className="text-xs text-slate-400">{branch.address}</p>
                         </div>
                       </div>
                       <GlassBadge variant={branch.type === 'pusat' ? 'primary' : branch.type === 'cabang' ? 'info' : 'default'}>

@@ -165,7 +165,7 @@ export default function UsersPage() {
   if (!currentTenant) {
     return (
       <div className="flex items-center justify-center h-full">
-        <p className="text-white/50">No tenant selected</p>
+        <p className="text-slate-500">No tenant selected</p>
       </div>
     );
   }
@@ -175,8 +175,8 @@ export default function UsersPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">User Management</h1>
-          <p className="text-sm text-white/50">
+          <h1 className="text-2xl font-bold text-slate-800">User Management</h1>
+          <p className="text-sm text-slate-500">
             Manage users for {currentTenant.name}
           </p>
         </div>
@@ -186,7 +186,7 @@ export default function UsersPage() {
             className={`px-3 py-2 rounded-lg text-sm transition-colors ${
               viewDeleted 
                 ? 'bg-warning/20 text-warning' 
-                : 'text-white/60 hover:text-white hover:bg-white/10'
+                : 'text-slate-500 hover:text-slate-800 hover:bg-white/10'
             }`}
           >
             {viewDeleted ? 'View Active' : 'View Inactive'}
@@ -209,8 +209,8 @@ export default function UsersPage() {
             <UserCheck size={20} className="text-blue-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Active Users</p>
-            <p className="text-xl font-bold text-white">
+            <p className="text-xs text-slate-500">Active Users</p>
+            <p className="text-xl font-bold text-slate-800">
               {users.filter(u => !u.isDeleted).length}
             </p>
           </div>
@@ -221,8 +221,8 @@ export default function UsersPage() {
             <UserX size={20} className="text-red-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Inactive Users</p>
-            <p className="text-xl font-bold text-white">
+            <p className="text-xs text-slate-500">Inactive Users</p>
+            <p className="text-xl font-bold text-slate-800">
               {users.filter(u => u.isDeleted).length}
             </p>
           </div>
@@ -233,8 +233,8 @@ export default function UsersPage() {
             <Lock size={20} className="text-purple-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Roles</p>
-            <p className="text-xl font-bold text-white">{availableRoles.length}</p>
+            <p className="text-xs text-slate-500">Roles</p>
+            <p className="text-xl font-bold text-slate-800">{availableRoles.length}</p>
           </div>
         </GlassCard>
 
@@ -243,8 +243,8 @@ export default function UsersPage() {
             <RefreshCw size={20} className="text-green-400" />
           </div>
           <div>
-            <p className="text-xs text-white/50">Branches</p>
-            <p className="text-xl font-bold text-white">{branches.length}</p>
+            <p className="text-xs text-slate-500">Branches</p>
+            <p className="text-xl font-bold text-slate-800">{branches.length}</p>
           </div>
         </GlassCard>
       </div>
@@ -265,26 +265,26 @@ export default function UsersPage() {
           <table className="w-full">
             <thead>
               <tr className="border-b border-white/10">
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Email</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Name</th>
-                <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-white/60">Role</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Branch</th>
-                <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-white/60">Status</th>
-                <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-white/60">Actions</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Email</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Name</th>
+                <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-slate-500">Role</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Branch</th>
+                <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-slate-500">Status</th>
+                <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-slate-500">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
               {filteredUsers.map((user) => (
                 <tr key={user.id} className={`hover:bg-white/5 transition-colors ${user.isDeleted ? 'opacity-50' : ''}`}>
-                  <td className="px-4 py-3 text-sm text-white/60">{user.email}</td>
+                  <td className="px-4 py-3 text-sm text-slate-500">{user.email}</td>
                   <td className="px-4 py-3">
-                    <p className="text-sm text-white font-medium">{user.name}</p>
-                    <p className="text-xs text-white/40">ID: {user.id}</p>
+                    <p className="text-sm text-slate-800 font-medium">{user.name}</p>
+                    <p className="text-xs text-slate-400">ID: {user.id}</p>
                   </td>
                   <td className="px-4 py-3 text-center">
                     <GlassBadge variant="primary">{getRoleName(user.roleId)}</GlassBadge>
                   </td>
-                  <td className="px-4 py-3 text-sm text-white/60">{getBranchName(user.branchId)}</td>
+                  <td className="px-4 py-3 text-sm text-slate-500">{getBranchName(user.branchId)}</td>
                   <td className="px-4 py-3 text-center">
                     <GlassBadge variant={user.isDeleted ? 'error' : 'success'}>
                       {user.isDeleted ? 'Inactive' : 'Active'}
@@ -295,7 +295,7 @@ export default function UsersPage() {
                       {!user.isDeleted && canUpdate && (
                         <button 
                           onClick={() => handleEdit(user)} 
-                          className="p-1.5 rounded-lg hover:bg-white/10 text-white/40 hover:text-white"
+                          className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-slate-800"
                           title="Edit"
                         >
                           <Edit3 size={14} />
@@ -304,7 +304,7 @@ export default function UsersPage() {
                       {!user.isDeleted && canDelete && (
                         <button 
                           onClick={() => handleDelete(user)} 
-                          className="p-1.5 rounded-lg hover:bg-red-500/10 text-white/40 hover:text-red-400"
+                          className="p-1.5 rounded-lg hover:bg-red-500/10 text-slate-400 hover:text-red-400"
                           title="Deactivate"
                         >
                           <UserX size={14} />
@@ -313,7 +313,7 @@ export default function UsersPage() {
                       {user.isDeleted && canUpdate && (
                         <button 
                           onClick={() => handleRestore(user)} 
-                          className="p-1.5 rounded-lg hover:bg-green-500/10 text-white/40 hover:text-green-400"
+                          className="p-1.5 rounded-lg hover:bg-green-500/10 text-slate-400 hover:text-green-400"
                           title="Reactivate"
                         >
                           <RefreshCw size={14} />
@@ -325,7 +325,7 @@ export default function UsersPage() {
               ))}
               {filteredUsers.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-white/40">
+                  <td colSpan={6} className="px-4 py-8 text-center text-slate-400">
                     {viewDeleted ? 'No inactive users' : 'No active users'}
                   </td>
                 </tr>
@@ -345,8 +345,8 @@ export default function UsersPage() {
         >
           <div className="space-y-4">
             <div className="glass rounded-lg p-3 mb-4">
-              <p className="text-sm text-white/50">Tenant</p>
-              <p className="text-white font-medium">{currentTenant.name}</p>
+              <p className="text-sm text-slate-500">Tenant</p>
+              <p className="text-slate-800 font-medium">{currentTenant.name}</p>
             </div>
 
             <GlassInput 

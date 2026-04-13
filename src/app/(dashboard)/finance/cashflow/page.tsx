@@ -35,8 +35,8 @@ export default function CashFlowPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Cash Flow</h1>
-        <p className="text-sm text-white/50">Arus kas masuk dan keluar</p>
+        <h1 className="text-2xl font-bold text-slate-800">Cash Flow</h1>
+        <p className="text-sm text-slate-800/50">Arus kas masuk dan keluar</p>
       </div>
 
       <GlassTabs tabs={tabs} activeTab={filter} onChange={setFilter} />
@@ -45,18 +45,18 @@ export default function CashFlowPage() {
         <table className="w-full">
           <thead>
             <tr className="border-b border-white/10">
-              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Tanggal</th>
-              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Tipe</th>
-              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Kategori</th>
-              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Deskripsi</th>
-              <th className="px-4 py-3 text-right text-xs font-semibold uppercase text-white/60">Jumlah</th>
-              <th className="px-4 py-3 text-right text-xs font-semibold uppercase text-white/60">Saldo</th>
+              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Tanggal</th>
+              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Tipe</th>
+              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Kategori</th>
+              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Deskripsi</th>
+              <th className="px-4 py-3 text-right text-xs font-semibold uppercase text-slate-500">Jumlah</th>
+              <th className="px-4 py-3 text-right text-xs font-semibold uppercase text-slate-500">Saldo</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/5">
             {sorted.map((cf) => (
               <tr key={cf.id} className="hover:bg-white/5 transition-colors">
-                <td className="px-4 py-3 text-sm text-white/60">{formatDate(cf.date)}</td>
+                <td className="px-4 py-3 text-sm text-slate-500">{formatDate(cf.date)}</td>
                 <td className="px-4 py-3">
                   {cf.type === 'income' ? (
                     <GlassBadge variant="success">Income</GlassBadge>
@@ -64,12 +64,12 @@ export default function CashFlowPage() {
                     <GlassBadge variant="error">Expense</GlassBadge>
                   )}
                 </td>
-                <td className="px-4 py-3 text-sm text-white/70">{cf.category}</td>
-                <td className="px-4 py-3 text-sm text-white">{cf.description}</td>
+                <td className="px-4 py-3 text-sm text-slate-600">{cf.category}</td>
+                <td className="px-4 py-3 text-sm text-slate-800">{cf.description}</td>
                 <td className={`px-4 py-3 text-sm font-semibold text-right ${cf.type === 'income' ? 'text-green-400' : 'text-red-400'}`}>
                   {cf.type === 'income' ? '+' : '-'}{formatCurrency(cf.amount)}
                 </td>
-                <td className="px-4 py-3 text-sm text-white/60 text-right font-mono">{formatCurrency(balanceMap[cf.id] || 0)}</td>
+                <td className="px-4 py-3 text-sm text-slate-500 text-right font-mono">{formatCurrency(balanceMap[cf.id] || 0)}</td>
               </tr>
             ))}
           </tbody>

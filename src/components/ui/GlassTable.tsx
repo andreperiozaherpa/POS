@@ -31,16 +31,16 @@ export function GlassTable<T = any>({
   rowClassName,
 }: GlassTableProps<T>) {
   return (
-    <div className={cn('glass rounded-xl overflow-hidden', className)}>
+    <div className={cn('glass rounded-2xl overflow-hidden', className)}>
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead>
-            <tr className="border-b border-white/10">
+            <tr className="border-b border-slate-200/50">
               {columns.map((col) => (
                 <th
                   key={col.key}
                   className={cn(
-                    'px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-white/60',
+                    'px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-600',
                     col.className
                   )}
                 >
@@ -49,10 +49,10 @@ export function GlassTable<T = any>({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5">
+          <tbody className="divide-y divide-slate-100/50">
             {data.length === 0 ? (
               <tr>
-                <td colSpan={columns.length} className="px-4 py-8 text-center text-white/40 text-sm">
+                <td colSpan={columns.length} className="px-4 py-8 text-center text-slate-400 text-sm">
                   {emptyMessage}
                 </td>
               </tr>
@@ -62,13 +62,13 @@ export function GlassTable<T = any>({
                   key={keyExtractor(item)}
                   className={cn(
                     'transition-colors',
-                    onRowClick && 'cursor-pointer hover:bg-white/5',
+                    onRowClick && 'cursor-pointer hover:bg-slate-100/30',
                     typeof rowClassName === 'function' ? rowClassName(item) : rowClassName
                   )}
                   onClick={() => onRowClick?.(item)}
                 >
                   {columns.map((col) => (
-                    <td key={col.key} className={cn('px-4 py-3 text-sm text-white/80', col.className)}>
+                    <td key={col.key} className={cn('px-4 py-3 text-sm text-slate-700', col.className)}>
                       {col.render ? col.render(item) : String((item as Record<string, unknown>)[col.key] ?? '')}
                     </td>
                   ))}

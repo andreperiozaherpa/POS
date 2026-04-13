@@ -88,19 +88,19 @@ export function PaymentModal({ isOpen, onClose }: PaymentModalProps) {
     return (
       <GlassModal isOpen={isOpen} onClose={handleClose} title="Transaksi Berhasil" size="sm">
         <div className="text-center py-4">
-          <div className="w-16 h-16 rounded-full bg-success/20 flex items-center justify-center mx-auto mb-4">
-            <CheckCircle size={36} className="text-green-400" />
+          <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
+            <CheckCircle size={36} className="text-green-500" />
           </div>
-          <p className="text-xl font-bold text-white mb-1">{formatCurrency(completedTrx.total)}</p>
-          <p className="text-sm text-white/50 mb-4">{completedTrx.code}</p>
+          <p className="text-xl font-bold text-slate-800 mb-1">{formatCurrency(completedTrx.total)}</p>
+          <p className="text-sm text-slate-500 mb-4">{completedTrx.code}</p>
 
           {completedTrx.paymentMethod === 'cash' && cashReceived > 0 && (
-            <div className="glass rounded-lg p-3 mb-4 text-left">
-              <div className="flex justify-between text-sm text-white/60">
+            <div className="glass rounded-xl p-3 mb-4 text-left">
+              <div className="flex justify-between text-sm text-slate-600">
                 <span>Uang Diterima</span>
                 <span>{formatCurrency(cashReceived)}</span>
               </div>
-              <div className="flex justify-between text-sm font-bold text-green-400">
+              <div className="flex justify-between text-sm font-bold text-green-600">
                 <span>Kembalian</span>
                 <span>{formatCurrency(cashReceived - completedTrx.total)}</span>
               </div>
@@ -108,9 +108,9 @@ export function PaymentModal({ isOpen, onClose }: PaymentModalProps) {
           )}
 
           {completedTrx.pointsEarned > 0 && (
-            <div className="glass rounded-lg p-3 mb-4">
-              <p className="text-xs text-white/50">Poin didapat</p>
-              <p className="text-lg font-bold text-accent">+{completedTrx.pointsEarned} poin</p>
+            <div className="glass rounded-xl p-3 mb-4">
+              <p className="text-xs text-slate-500">Poin didapat</p>
+              <p className="text-lg font-bold text-primary">+{completedTrx.pointsEarned} poin</p>
             </div>
           )}
 
@@ -127,13 +127,13 @@ export function PaymentModal({ isOpen, onClose }: PaymentModalProps) {
       <div className="space-y-4">
         {/* Total */}
         <div className="text-center py-2">
-          <p className="text-sm text-white/50">Total Pembayaran</p>
-          <p className="text-3xl font-bold text-white">{formatCurrency(total)}</p>
+          <p className="text-sm text-slate-500">Total Pembayaran</p>
+          <p className="text-3xl font-bold text-slate-800">{formatCurrency(total)}</p>
         </div>
 
         {/* Payment Method */}
         <div>
-          <p className="text-sm font-medium text-white/70 mb-2">Metode Pembayaran</p>
+          <p className="text-sm font-medium text-slate-700 mb-2">Metode Pembayaran</p>
           <div className="grid grid-cols-3 gap-3">
             {[
               { id: 'cash' as const, icon: Banknote, label: 'Cash' },
@@ -145,8 +145,8 @@ export function PaymentModal({ isOpen, onClose }: PaymentModalProps) {
                 onClick={() => setMethod(pm.id)}
                 className={`glass rounded-xl p-4 flex flex-col items-center gap-2 transition-all ${
                   method === pm.id
-                    ? 'ring-2 ring-primary bg-primary/20 text-white'
-                    : 'text-white/60 hover:bg-white/10 hover:text-white'
+                    ? 'ring-2 ring-primary bg-primary/20 text-slate-800'
+                    : 'text-slate-600 hover:bg-white/30 hover:text-slate-700'
                 }`}
               >
                 <pm.icon size={24} />
@@ -167,9 +167,9 @@ export function PaymentModal({ isOpen, onClose }: PaymentModalProps) {
               placeholder="Masukkan jumlah..."
             />
             {cashReceived > 0 && cashReceived >= total && (
-              <div className="mt-2 glass rounded-lg p-3 flex justify-between">
-                <span className="text-sm text-white/60">Kembalian</span>
-                <span className="text-sm font-bold text-green-400">{formatCurrency(change)}</span>
+              <div className="mt-2 glass rounded-xl p-3 flex justify-between">
+                <span className="text-sm text-slate-600">Kembalian</span>
+                <span className="text-sm font-bold text-green-600">{formatCurrency(change)}</span>
               </div>
             )}
             {/* Quick cash buttons */}
@@ -178,7 +178,7 @@ export function PaymentModal({ isOpen, onClose }: PaymentModalProps) {
                 <button
                   key={i}
                   onClick={() => setCashReceived(amount)}
-                  className="glass rounded-lg py-2 text-xs text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+                  className="glass rounded-lg py-2 text-xs text-slate-600 hover:text-slate-700 hover:bg-white/20 transition-colors"
                 >
                   {formatCurrency(amount)}
                 </button>

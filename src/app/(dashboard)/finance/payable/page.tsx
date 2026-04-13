@@ -44,34 +44,34 @@ export default function PayablePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Accounts Payable</h1>
-        <p className="text-sm text-white/50">Hutang kepada supplier</p>
+        <h1 className="text-2xl font-bold text-slate-800">Accounts Payable</h1>
+        <p className="text-sm text-slate-800/50">Hutang kepada supplier</p>
       </div>
 
       <div className="glass rounded-xl overflow-hidden">
         <table className="w-full">
           <thead>
             <tr className="border-b border-white/10">
-              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Supplier</th>
-              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Invoice</th>
-              <th className="px-4 py-3 text-right text-xs font-semibold uppercase text-white/60">Jumlah</th>
-              <th className="px-4 py-3 text-right text-xs font-semibold uppercase text-white/60">Dibayar</th>
-              <th className="px-4 py-3 text-right text-xs font-semibold uppercase text-white/60">Sisa</th>
-              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Jatuh Tempo</th>
-              <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-white/60">Status</th>
-              <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-white/60">Aksi</th>
+              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Supplier</th>
+              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Invoice</th>
+              <th className="px-4 py-3 text-right text-xs font-semibold uppercase text-slate-500">Jumlah</th>
+              <th className="px-4 py-3 text-right text-xs font-semibold uppercase text-slate-500">Dibayar</th>
+              <th className="px-4 py-3 text-right text-xs font-semibold uppercase text-slate-500">Sisa</th>
+              <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Jatuh Tempo</th>
+              <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-slate-500">Status</th>
+              <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-slate-500">Aksi</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/5">
             {payables.map((p) => (
               <tr key={p.id} className="hover:bg-white/5 transition-colors">
-                <td className="px-4 py-3 text-sm text-white font-medium">{getSupplierName(p.supplierId)}</td>
-                <td className="px-4 py-3 text-sm text-white/60">{p.invoiceNo}</td>
-                <td className="px-4 py-3 text-sm text-white text-right">{formatCurrency(p.amount)}</td>
-                <td className="px-4 py-3 text-sm text-white/60 text-right">{formatCurrency(p.paidAmount)}</td>
+                <td className="px-4 py-3 text-sm text-slate-800 font-medium">{getSupplierName(p.supplierId)}</td>
+                <td className="px-4 py-3 text-sm text-slate-500">{p.invoiceNo}</td>
+                <td className="px-4 py-3 text-sm text-slate-800 text-right">{formatCurrency(p.amount)}</td>
+                <td className="px-4 py-3 text-sm text-slate-500 text-right">{formatCurrency(p.paidAmount)}</td>
                 <td className="px-4 py-3 text-sm font-semibold text-red-400 text-right">{formatCurrency(p.amount - p.paidAmount)}</td>
                 <td className="px-4 py-3 text-sm">
-                  <span className={isOverdue(p.dueDate) && p.status !== 'paid' ? 'text-red-400' : 'text-white/60'}>
+                  <span className={isOverdue(p.dueDate) && p.status !== 'paid' ? 'text-red-400' : 'text-slate-500'}>
                     {formatDate(p.dueDate)}
                     {isOverdue(p.dueDate) && p.status !== 'paid' && <AlertTriangle size={12} className="inline ml-1" />}
                   </span>
@@ -94,7 +94,7 @@ export default function PayablePage() {
         <div className="space-y-4">
           {payingId && (
             <>
-              <p className="text-sm text-white/60">Sisa: {formatCurrency((payables.find((p) => p.id === payingId)?.amount || 0) - (payables.find((p) => p.id === payingId)?.paidAmount || 0))}</p>
+              <p className="text-sm text-slate-500">Sisa: {formatCurrency((payables.find((p) => p.id === payingId)?.amount || 0) - (payables.find((p) => p.id === payingId)?.paidAmount || 0))}</p>
               <GlassInput label="Jumlah Bayar" type="number" value={payAmount} onChange={(e) => setPayAmount(e.target.value)} placeholder="Masukkan jumlah..." />
               <GlassButton variant="success" className="w-full" onClick={handlePay} disabled={!payAmount}>
                 <DollarSign size={16} /> Bayar

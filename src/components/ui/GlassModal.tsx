@@ -36,7 +36,7 @@ export function GlassModal({ isOpen, onClose, title, children, className, size =
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
+      <div className="fixed inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
       <div
         className={cn(
           'glass-light relative w-full rounded-2xl p-6',
@@ -48,10 +48,10 @@ export function GlassModal({ isOpen, onClose, title, children, className, size =
       >
         {title && (
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-white">{title}</h2>
+            <h2 className="text-lg font-semibold text-slate-800">{title}</h2>
             <button
               onClick={onClose}
-              className="p-1 rounded-lg hover:bg-white/10 transition-colors text-white/60 hover:text-white"
+              className="p-1 rounded-lg hover:bg-white/20 transition-colors text-slate-500 hover:text-slate-700"
             >
               <X size={20} />
             </button>

@@ -105,8 +105,8 @@ export default function ProductionPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Production</h1>
-          <p className="text-sm text-white/50">Plan and execute production orders</p>
+          <h1 className="text-2xl font-bold text-slate-800">Production</h1>
+          <p className="text-sm text-slate-500">Plan and execute production orders</p>
         </div>
         <GlassButton variant="primary" onClick={() => setShowCreate(true)}>
           <Plus size={16} /> New Production Order
@@ -124,8 +124,8 @@ export default function ProductionPage() {
                   <Factory size={20} className="text-purple-400" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-white">{product?.name || 'Unknown'}</p>
-                  <p className="text-xs text-white/40">Qty: {order.quantity} &middot; Created: {formatDate(order.createdDate)}</p>
+                  <p className="text-sm font-semibold text-slate-800">{product?.name || 'Unknown'}</p>
+                  <p className="text-xs text-slate-400">Qty: {order.quantity} &middot; Created: {formatDate(order.createdDate)}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
@@ -158,18 +158,18 @@ export default function ProductionPage() {
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-white/10">
-                    <th className="px-4 py-2 text-left text-xs text-white/50">Bahan</th>
-                    <th className="px-4 py-2 text-right text-xs text-white/50">Required</th>
-                    <th className="px-4 py-2 text-right text-xs text-white/50">Available</th>
-                    <th className="px-4 py-2 text-center text-xs text-white/50">Status</th>
+                    <th className="px-4 py-2 text-left text-xs text-slate-500">Bahan</th>
+                    <th className="px-4 py-2 text-right text-xs text-slate-500">Required</th>
+                    <th className="px-4 py-2 text-right text-xs text-slate-500">Available</th>
+                    <th className="px-4 py-2 text-center text-xs text-slate-500">Status</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/5">
                   {materialReqs.map((req) => (
                     <tr key={req.materialId}>
-                      <td className="px-4 py-2 text-sm text-white">{req.materialName}</td>
-                      <td className="px-4 py-2 text-sm text-white text-right">{req.requiredQty}</td>
-                      <td className="px-4 py-2 text-sm text-white text-right">{req.availableQty}</td>
+                      <td className="px-4 py-2 text-sm text-slate-800">{req.materialName}</td>
+                      <td className="px-4 py-2 text-sm text-slate-800 text-right">{req.requiredQty}</td>
+                      <td className="px-4 py-2 text-sm text-slate-800 text-right">{req.availableQty}</td>
                       <td className="px-4 py-2 text-center">
                         {req.sufficient ? (
                           <CheckCircle size={16} className="inline text-green-400" />

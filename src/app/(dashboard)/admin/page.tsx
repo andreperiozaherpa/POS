@@ -30,7 +30,7 @@ export default function AdminPage() {
   if (!currentTenant) {
     return (
       <div className="flex items-center justify-center h-full">
-        <p className="text-white/50">Loading...</p>
+        <p className="text-slate-500">Loading...</p>
       </div>
     );
   }
@@ -53,8 +53,8 @@ export default function AdminPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Admin Dashboard</h1>
-        <p className="text-sm text-white/50">
+        <h1 className="text-2xl font-bold text-slate-800">Admin Dashboard</h1>
+        <p className="text-sm text-slate-500">
           System administration - {currentTenant.name}
         </p>
       </div>
@@ -63,7 +63,7 @@ export default function AdminPage() {
         {stats.map((s) => (
           <GlassCard key={s.label} className="flex items-center gap-4">
             <div className={`p-3 rounded-xl ${s.bg}`}><s.icon size={24} className={s.color} /></div>
-            <div><p className="text-xs text-white/50">{s.label}</p><p className="text-xl font-bold text-white">{s.value}</p></div>
+            <div><p className="text-xs text-slate-500">{s.label}</p><p className="text-xl font-bold text-slate-800">{s.value}</p></div>
           </GlassCard>
         ))}
       </div>
@@ -74,10 +74,10 @@ export default function AdminPage() {
             <GlassCard hover className="flex items-center gap-3">
               <item.icon size={20} className={item.color} />
               <div className="flex-1">
-                <p className="text-sm font-medium text-white">{item.label}</p>
-                <p className="text-xs text-white/40">{item.desc}</p>
+                <p className="text-sm font-medium text-slate-800">{item.label}</p>
+                <p className="text-xs text-slate-400">{item.desc}</p>
               </div>
-              <ArrowRight size={16} className="text-white/30" />
+              <ArrowRight size={16} className="text-slate-300" />
             </GlassCard>
           </Link>
         ))}

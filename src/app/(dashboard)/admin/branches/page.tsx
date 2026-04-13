@@ -123,9 +123,9 @@ export default function BranchesPage() {
   if (!company) {
     return (
       <div className="space-y-6">
-        <h1 className="text-2xl font-bold text-white">Manage Branches</h1>
+        <h1 className="text-2xl font-bold text-slate-800">Manage Branches</h1>
         <GlassCard className="p-12 text-center">
-          <p className="text-white/50">Data perusahaan tidak ditemukan</p>
+          <p className="text-slate-500">Data perusahaan tidak ditemukan</p>
         </GlassCard>
       </div>
     );
@@ -135,8 +135,8 @@ export default function BranchesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Manage Branches</h1>
-          <p className="text-sm text-white/50">Kelola struktur cabang perusahaan</p>
+          <h1 className="text-2xl font-bold text-slate-800">Manage Branches</h1>
+          <p className="text-sm text-slate-500">Kelola struktur cabang perusahaan</p>
         </div>
         <div className="flex items-center gap-3">
           <GlassBadge variant="info">{allBranches.length} cabang</GlassBadge>
@@ -152,8 +152,8 @@ export default function BranchesPage() {
             <Building2 size={24} className="text-purple-400" />
           </div>
           <div>
-            <h2 className="text-lg font-semibold text-white">{company.name}</h2>
-            <p className="text-xs text-white/40">{company.businessLines.length} lini bisnis</p>
+            <h2 className="text-lg font-semibold text-slate-800">{company.name}</h2>
+            <p className="text-xs text-slate-400">{company.businessLines.length} lini bisnis</p>
           </div>
         </div>
 
@@ -162,7 +162,7 @@ export default function BranchesPage() {
             <div className="flex items-center justify-between mb-2">
               <button
                 onClick={() => toggleBL(bl.id)}
-                className="flex items-center gap-2 text-sm font-medium text-white/80 hover:text-white"
+                className="flex items-center gap-2 text-sm font-medium text-slate-700 hover:text-slate-800"
               >
                 {expandedBL.includes(bl.id) ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
                 {bl.name}
@@ -181,15 +181,15 @@ export default function BranchesPage() {
             {expandedBL.includes(bl.id) && (
               <div className="ml-6 space-y-2">
                 {bl.branches.length === 0 ? (
-                  <p className="text-sm text-white/40 py-2">Belum ada cabang</p>
+                  <p className="text-sm text-slate-400 py-2">Belum ada cabang</p>
                 ) : (
                   bl.branches.map((branch) => (
                     <div key={branch.id} className="glass rounded-lg p-3 flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <MapPin size={16} className="text-white/40" />
+                        <MapPin size={16} className="text-slate-400" />
                         <div>
-                          <p className="text-sm text-white font-medium">{branch.name}</p>
-                          <p className="text-xs text-white/40">{branch.address}</p>
+                          <p className="text-sm text-slate-800 font-medium">{branch.name}</p>
+                          <p className="text-xs text-slate-400">{branch.address}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-2">

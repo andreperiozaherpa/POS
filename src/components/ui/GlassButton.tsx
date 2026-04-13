@@ -17,12 +17,12 @@ export function GlassButton({
   ...props
 }: GlassButtonProps) {
   const variants = {
-    default: 'glass glass-hover text-white',
-    primary: 'bg-primary/80 hover:bg-primary text-white border border-primary/30',
-    success: 'bg-success/80 hover:bg-success text-white border border-success/30',
-    warning: 'bg-warning/80 hover:bg-warning text-white border border-warning/30',
-    error: 'bg-error/80 hover:bg-error text-white border border-error/30',
-    ghost: 'hover:bg-white/10 text-white/70 hover:text-white',
+    default: 'glass glass-hover text-slate-800',
+    primary: 'bg-primary/90 hover:bg-primary text-white border border-white/20',
+    success: 'bg-success/90 hover:bg-success text-white border border-white/20',
+    warning: 'bg-warning/90 hover:bg-warning text-white border border-white/20',
+    error: 'bg-error/90 hover:bg-error text-white border border-white/20',
+    ghost: 'glass hover:bg-white/20 text-slate-800 hover:text-slate-900',
   };
 
   const sizes = {
@@ -34,7 +34,7 @@ export function GlassButton({
   return (
     <button
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200',
+        'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200',
         'disabled:opacity-50 disabled:cursor-not-allowed',
         'active:scale-[0.97]',
         variants[variant],

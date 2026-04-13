@@ -9,7 +9,7 @@ import {
   Users, Shield, ChevronDown, ChevronRight, X, Menu,
   Boxes, PackagePlus, PackageMinus, ClipboardCheck,
   FileText, CreditCard, Wallet, UserCog, CalendarDays,
-  ClipboardList, Building2, UserCircle, KeyRound, ScrollText, Trash2,
+  ClipboardList, Building2, UserCircle, KeyRound, ScrollText, Trash2, BarChart3,
 } from 'lucide-react';
 import { useState, useMemo } from 'react';
 
@@ -56,6 +56,7 @@ const allNavItems: NavItem[] = [
       { label: 'Attendance', href: '/hris/attendance', resource: 'hris', icon: <ClipboardList size={18} /> },
     ],
   },
+  { label: 'Reports', href: '/reports', resource: 'reports', icon: <BarChart3 size={20} /> },
   {
     label: 'Admin', resource: 'admin', icon: <Shield size={20} />,
     children: [
@@ -77,31 +78,26 @@ export function Sidebar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
 
-  // Filter nav items based on permissions and features
   const navItems = useMemo(() => {
     return allNavItems.filter((item) => {
-      // Check if user has read permission for this resource
       const canRead = hasPermission(item.resource, 'read');
       if (!canRead) return false;
 
-      // For tenant users, check if feature is enabled in subscription
-      // Dashboard, Admin, Audit don't need feature check (they're permission-based)
       if (userType === 'tenant' && item.resource !== 'admin' && item.resource !== 'audit' && item.resource !== 'dashboard') {
         const featureEnabled = hasFeature(item.resource);
         if (!featureEnabled) return false;
       }
 
-        // If has children, filter children too
-        if (item.children) {
-          const filteredChildren = item.children.filter((child) => {
-            const canReadChild = hasPermission(child.resource, 'read');
-            if (userType === 'tenant' && child.resource !== 'admin' && child.resource !== 'audit' && child.resource !== 'dashboard') {
-              return canReadChild && hasFeature(child.resource);
-            }
-            return canReadChild;
-          });
-          if (filteredChildren.length === 0) return false;
-        }
+      if (item.children) {
+        const filteredChildren = item.children.filter((child) => {
+          const canReadChild = hasPermission(child.resource, 'read');
+          if (userType === 'tenant' && child.resource !== 'admin' && child.resource !== 'audit' && child.resource !== 'dashboard') {
+            return canReadChild && hasFeature(child.resource);
+          }
+          return canReadChild;
+        });
+        if (filteredChildren.length === 0) return false;
+      }
 
       return true;
     });
@@ -119,8 +115,8 @@ export function Sidebar() {
 
   const renderNav = () => (
     <nav className={cn(
-      "flex-1 overflow-y-auto py-4 space-y-1",
-      collapsed ? "px-2" : "px-3"
+      "flex-1 overflow-y-auto py-4",
+      collapsed ? "px-1" : "px-3"
     )}>
       {navItems.map((item) => {
         const filteredChildren = item.children?.filter((child) => {
@@ -138,15 +134,15 @@ export function Sidebar() {
               href={item.href}
               onClick={() => setMobileOpen(false)}
               className={cn(
-                'flex items-center gap-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200',
+                'flex items-center gap-3 py-2.5 px-3 text-sm font-medium transition-all duration-200 rounded-xl',
                 collapsed ? 'justify-center px-0' : 'px-3',
                 isActive(item.href)
-                  ? 'bg-blue-500 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-blue-600 hover:bg-blue-50'
+                  ? 'bg-primary text-white shadow-md shadow-primary/30'
+                  : 'text-slate-600 hover:text-slate-800 hover:bg-white/50 hover:shadow-sm'
               )}
               title={collapsed ? item.label : undefined}
             >
-              <span className={isActive(item.href) ? 'text-white' : 'text-slate-400'}>{item.icon}</span>
+              <span className={isActive(item.href) ? 'text-white' : 'text-slate-500'}>{item.icon}</span>
               {!collapsed && <span>{item.label}</span>}
             </Link>
           );
@@ -158,15 +154,15 @@ export function Sidebar() {
             <button
               onClick={() => toggleExpand(item.label)}
               className={cn(
-                'flex items-center gap-3 py-2.5 rounded-lg text-sm font-medium w-full transition-all duration-200',
+                'flex items-center gap-3 py-2.5 px-3 text-sm font-medium w-full transition-all duration-200 rounded-xl',
                 collapsed ? 'justify-center px-0' : 'px-3',
                 isChildActive(item)
-                  ? 'text-blue-600 bg-blue-50'
-                  : 'text-slate-600 hover:text-blue-600 hover:bg-blue-50'
+                  ? 'text-primary bg-primary/10 shadow-sm'
+                  : 'text-slate-600 hover:text-slate-800 hover:bg-white/50 hover:shadow-sm'
               )}
               title={collapsed ? item.label : undefined}
             >
-              <span className={isChildActive(item) ? 'text-blue-600' : 'text-slate-500'}>{item.icon}</span>
+              <span className={isChildActive(item) ? 'text-primary' : 'text-slate-500'}>{item.icon}</span>
               {!collapsed && (
                 <>
                   <span className="flex-1 text-left">{item.label}</span>
@@ -175,20 +171,20 @@ export function Sidebar() {
               )}
             </button>
             {isExp && filteredChildren && filteredChildren.length > 0 && !collapsed && (
-              <div className="ml-4 mt-1 space-y-0.5 border-l border-slate-200 pl-3">
+              <div className="ml-4 mt-1.5 border-l-2 border-slate-200/50 pl-4 space-y-1">
                 {filteredChildren.map((child) => (
                   <Link
                     key={child.href}
                     href={child.href}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      'flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all duration-200',
+                      'flex items-center gap-3 px-3 py-2 text-sm transition-all duration-200 rounded-xl',
                       isActive(child.href)
-                        ? 'bg-blue-500 text-white shadow-sm'
-                        : 'text-slate-600 hover:text-blue-600 hover:bg-blue-50'
+                        ? 'bg-primary text-white shadow-md shadow-primary/30'
+                        : 'text-slate-600 hover:text-slate-800 hover:bg-white/50 hover:shadow-sm'
                     )}
                   >
-                    <span className={isActive(child.href) ? 'text-white' : 'text-slate-400'}>{child.icon}</span>
+                    <span className={isActive(child.href) ? 'text-white' : 'text-slate-500'}>{child.icon}</span>
                     <span>{child.label}</span>
                   </Link>
                 ))}
@@ -204,7 +200,7 @@ export function Sidebar() {
     <>
       {/* Mobile toggle */}
       <button
-        className="lg:hidden fixed top-4 left-4 z-50 p-2.5 glass rounded-xl text-slate-700 shadow-lg"
+        className="lg:hidden fixed top-4 left-4 z-50 p-2.5 glass text-slate-600 rounded-xl shadow-lg"
         onClick={() => setMobileOpen(true)}
       >
         <Menu size={24} />
@@ -213,7 +209,7 @@ export function Sidebar() {
       {/* Mobile overlay */}
       {mobileOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-40 bg-slate-900/30 backdrop-blur-sm"
+          className="lg:hidden fixed inset-0 z-40 bg-slate-900/20 backdrop-blur-sm"
           onClick={() => setMobileOpen(false)}
         />
       )}
@@ -221,30 +217,30 @@ export function Sidebar() {
       {/* Sidebar */}
       <aside
         className={cn(
-          'fixed lg:relative inset-y-0 left-0 z-50 glass flex flex-col transition-all duration-300',
+          'fixed lg:relative inset-y-0 left-0 z-50 glass flex flex-col transition-all duration-200',
           'lg:translate-x-0',
           mobileOpen ? 'translate-x-0' : '-translate-x-full',
-          collapsed ? 'w-20' : 'w-64'
+          collapsed ? 'w-20' : 'w-60'
         )}
       >
         {/* Logo */}
         <div className={cn(
           "flex items-center border-b border-slate-200/50",
-          collapsed ? "justify-center px-2 py-5" : "justify-between px-4 py-5"
+          collapsed ? "justify-center px-0 py-4" : "justify-between px-4 py-4"
         )}>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary via-secondary to-purple-600 flex items-center justify-center shadow-lg">
-              <ShoppingCart size={20} className="text-white" />
+            <div className="w-9 h-9 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center">
+              <ShoppingCart size={18} className="text-white" />
             </div>
-            {!collapsed && <span className="text-lg font-bold text-white">OmniPOS</span>}
+            {!collapsed && <span className="text-base font-bold text-slate-800">OmniPOS</span>}
           </div>
           <button
-            className="hidden lg:block p-1.5 rounded-lg hover:bg-blue-50 text-slate-400 hover:text-blue-600 transition-colors"
+            className="hidden lg:block p-1.5 text-slate-500 hover:text-primary hover:bg-white/20 transition-colors rounded-lg"
             onClick={() => setCollapsed(!collapsed)}
-            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            title={collapsed ? "Expand" : "Collapse"}
           >
             <svg 
-              className={cn("w-5 h-5 transition-transform", collapsed && "rotate-180")} 
+              className={cn("w-4 h-4 transition-transform", collapsed && "rotate-180")} 
               fill="none" 
               stroke="currentColor" 
               viewBox="0 0 24 24"
@@ -253,7 +249,7 @@ export function Sidebar() {
             </svg>
           </button>
           <button
-            className="lg:hidden p-1 rounded hover:bg-slate-100 text-slate-500"
+            className="lg:hidden p-1 text-slate-500"
             onClick={() => setMobileOpen(false)}
           >
             <X size={20} />
@@ -263,12 +259,12 @@ export function Sidebar() {
         {renderNav()}
 
         {/* Footer */}
-        <div className={cn("border-t border-slate-200/50 py-4", collapsed ? "px-2" : "px-4")}>
+        <div className={cn("border-t border-slate-200/50 py-3", collapsed ? "px-0" : "px-4")}>
           <p className={cn(
             "text-xs text-slate-400",
             collapsed && "text-center"
           )}>
-            {collapsed ? "v1.0" : "v1.0 ERP-MRP System"}
+            {collapsed ? "v1" : "v1.0"}
           </p>
         </div>
       </aside>

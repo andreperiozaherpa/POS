@@ -53,36 +53,36 @@ export default function RecycleBinPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Recycle Bin</h1>
-          <p className="text-sm text-white/50">Data yang telah dihapus</p>
+          <h1 className="text-2xl font-bold text-slate-800">Recycle Bin</h1>
+          <p className="text-sm text-slate-500">Data yang telah dihapus</p>
         </div>
         <GlassBadge variant="error">{items.length} items</GlassBadge>
       </div>
 
       {items.length === 0 ? (
         <div className="glass rounded-xl p-12 text-center">
-          <Trash2 size={40} className="mx-auto text-white/20 mb-3" />
-          <p className="text-white/40">Recycle bin kosong</p>
+          <Trash2 size={40} className="mx-auto text-slate-300 mb-3" />
+          <p className="text-slate-400">Recycle bin kosong</p>
         </div>
       ) : (
         <div className="glass rounded-xl overflow-hidden">
           <table className="w-full">
             <thead>
               <tr className="border-b border-white/10">
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Type</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Name</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Deleted By</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-white/60">Deleted At</th>
-                <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-white/60">Aksi</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Type</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Name</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Deleted By</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Deleted At</th>
+                <th className="px-4 py-3 text-center text-xs font-semibold uppercase text-slate-500">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
               {items.map((item) => (
                 <tr key={item.id} className="hover:bg-white/5 transition-colors opacity-50 hover:opacity-80">
                   <td className="px-4 py-3"><GlassBadge>{item.type}</GlassBadge></td>
-                  <td className="px-4 py-3 text-sm text-white line-through">{item.name}</td>
-                  <td className="px-4 py-3 text-sm text-white/60">{getUserName(item.deletedBy)}</td>
-                  <td className="px-4 py-3 text-sm text-white/60">{formatDateTime(item.deletedAt)}</td>
+                  <td className="px-4 py-3 text-sm text-slate-800 line-through">{item.name}</td>
+                  <td className="px-4 py-3 text-sm text-slate-500">{getUserName(item.deletedBy)}</td>
+                  <td className="px-4 py-3 text-sm text-slate-500">{formatDateTime(item.deletedAt)}</td>
                   <td className="px-4 py-3 text-center">
                     <div className="flex justify-center gap-2">
                       <GlassButton size="sm" variant="success" onClick={() => handleRestore(item)}>
